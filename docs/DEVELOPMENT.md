@@ -25,3 +25,17 @@ Replace ck with the listed target key. The gate reruns host checks and builds th
 ## Snapshot check
 
 On a clean Git checkout, run `python3 tools/check_snapshot.py`. This checks the committed paths and bytes against [SOURCE.sha256](../SOURCE.sha256) and rejects tracked changes or new unignored files. For a source archive, use `sha256sum -c SOURCE.sha256` to verify listed files. Checksums establish reproducibility only. Review the contents and provenance of changes before updating the list.
+
+## FOC and LAN9253
+
+Run `python3 tools/mcu.py host` for the fixed-point numerical tests and the
+SPI register/FIFO model. No external fieldbus stack is needed. A model pass
+does not establish hardware timing, safe drive operation or conformance.
+
+For an external EtherCAT stack use `mcu_hal_lan9253_pdi_open`, then
+`mcu_hal_lan9253_pdi_read` and `mcu_hal_lan9253_pdi_write` with a single
+serialized caller. Set up a monotonic time source and bounded mode-0 SPI
+first. Use indirect SPI (0x80), ordinary reads and no dummy bytes.
+Compile the driver with `MCU_HAL_LAN9253_BURST=1` only for a backend supporting
+35-byte transfers under one software CS assertion. Keep the legacy demo's AL
+state machine separate. Rebuild callers after updating the controller struct.

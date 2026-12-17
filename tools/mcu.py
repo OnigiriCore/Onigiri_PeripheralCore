@@ -128,6 +128,13 @@ def host() -> None:
         "-o", exe,
     ])
     run([exe])
+    for name, extra in (("foc_numeric", ["-lm"]),
+                        ("foc_lan9253", [ROOT / "src/core/lan9253_esc.c", ROOT / "src/core/time.c"])):
+        exe = out / ("test_" + name)
+        run([host_compiler(), "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
+             "-I", ROOT / "include", ROOT / "src/core/foc_core.c",
+             ROOT / "tests/host" / ("test_" + name + ".c"), *extra, "-o", exe])
+        run([exe])
 
 
 def verify_q35() -> None:

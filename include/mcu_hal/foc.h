@@ -24,6 +24,7 @@ extern "C" {
 #define MCU_HAL_FOC_FAULT_UNDERVOLTAGE UINT32_C(0x04)
 #define MCU_HAL_FOC_FAULT_ECAT_WDT     UINT32_C(0x08)
 #define MCU_HAL_FOC_FAULT_CLOCK        UINT32_C(0x10)
+#define MCU_HAL_FOC_FAULT_CONFIG       UINT32_C(0x20)
 
 typedef struct {
     int32_t kp_q15;

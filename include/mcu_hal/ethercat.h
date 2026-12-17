@@ -2,6 +2,7 @@
 #define MCU_HAL_ETHERCAT_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include "status.h"
 #include "time.h"
@@ -74,6 +75,7 @@ typedef struct {
     uint16_t al_status_code;
     bool wdt_ok;
     bool initialized;
+    bool legacy_esm_owner; /* fixed-PDO demo only */
     mcu_hal_ecat_rxpdo_t rxpdo;
     mcu_hal_ecat_txpdo_t txpdo;
 } mcu_hal_lan9253_t;
@@ -84,6 +86,23 @@ mcu_hal_status_t mcu_hal_lan9253_reg_read32(const mcu_hal_lan9253_t *esc, uint16
 mcu_hal_status_t mcu_hal_lan9253_reg_write32(const mcu_hal_lan9253_t *esc, uint16_t addr, uint32_t val);
 mcu_hal_status_t mcu_hal_lan9253_csr_read32(const mcu_hal_lan9253_t *esc, uint16_t csr_addr, uint8_t size, uint32_t *val);
 mcu_hal_status_t mcu_hal_lan9253_csr_write32(const mcu_hal_lan9253_t *esc, uint16_t csr_addr, uint8_t size, uint32_t val);
+
+/* Indirect SPI PDI (LAN9252 compatibility mode, PDI_SELECT 0x80).
+ * The caller owns SPI configuration and serialization. These functions do
+ * not configure SM/FMMU, implement CoE, or advance the EtherCAT AL state.
+ * Supported PRAM window is deliberately limited to 0x1000..0x1fff pending
+ * hardware confirmation of the contradictory 4/8 KiB datasheet ranges.
+ * One operation deadline is checked before/after each SPI transaction;
+ * a blocking SPI backend cannot be preempted. On transport failure discard
+ * all read data; writes may be partial. Stop using the instance until the
+ * application has reset/reinitialized the ESC with outputs inhibited.
+ * Never call the legacy cycle when an external stack owns the PDI. */
+mcu_hal_status_t mcu_hal_lan9253_pdi_open(mcu_hal_lan9253_t *esc, uint8_t spi_bus,
+                                         mcu_hal_tick_t timeout_ticks);
+mcu_hal_status_t mcu_hal_lan9253_pdi_read(mcu_hal_lan9253_t *esc, uint16_t address,
+                                         uint8_t *data, size_t length);
+mcu_hal_status_t mcu_hal_lan9253_pdi_write(mcu_hal_lan9253_t *esc, uint16_t address,
+                                          const uint8_t *data, size_t length);
 
 /* Deterministic EtherCAT State Machine transition (also verified in Lean 4) */
 uint32_t mcu_hal_ecat_esm_next_state(uint32_t cur_state, uint32_t req_state,

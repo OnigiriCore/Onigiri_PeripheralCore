@@ -2,7 +2,6 @@
 #include <stddef.h>
 #include <string.h>
 
-/* 65-entry Q15 quarter-wave sine LUT for angles [0, pi/2]. */
 static const int16_t s_sin_q15[65] = {
         0,   804,  1608,  2410,  3212,  4011,  4808,  5602,
      6393,  7179,  7962,  8739,  9512, 10278, 11039, 11793,
@@ -31,16 +30,16 @@ static uint32_t clamp_u32(uint32_t x, uint32_t lo, uint32_t hi)
 
 static int16_t sin_q15(uint16_t angle_u16)
 {
-    uint32_t quadrant = (uint32_t)(angle_u16 >> 14) & 3u;
-    uint32_t idx = (uint32_t)((angle_u16 >> 8) & 0x3Fu);
+    uint32_t quadrant = (uint32_t)angle_u16 >> 14;
+    uint32_t phase = (uint32_t)angle_u16 & 0x3fffu;
+    uint32_t idx, frac;
     int32_t val;
-    switch (quadrant) {
-    case 0u: val = s_sin_q15[idx]; break;
-    case 1u: val = s_sin_q15[64u - idx]; break;
-    case 2u: val = -s_sin_q15[idx]; break;
-    default: val = -s_sin_q15[64u - idx]; break;
-    }
-    return (int16_t)val;
+    if ((quadrant & 1u) != 0u) phase = 16384u - phase;
+    idx = phase >> 8;
+    frac = phase & 255u;
+    val = s_sin_q15[idx];
+    if (idx < 64u) val += ((s_sin_q15[idx + 1u] - val) * (int32_t)frac + 128) / 256;
+    return (int16_t)(quadrant >= 2u ? -val : val);
 }
 
 static int16_t cos_q15(uint16_t angle_u16)
@@ -48,20 +47,41 @@ static int16_t cos_q15(uint16_t angle_u16)
     return sin_q15((uint16_t)(angle_u16 + 16384u));
 }
 
+/* Widen before multiply. Floor division preserves the original arithmetic
+ * right-shift rounding for negative products without relying on signed shifts. */
+static int64_t q15_mul(int32_t a, int32_t b)
+{
+    int64_t product = (int64_t)a * b;
+    int64_t q = product / 32768;
+    return q - (product < 0 && product % 32768 != 0);
+}
+
+static bool valid_pi(const mcu_hal_foc_pi_t *pi)
+{
+    return pi->kp_q15 >= 0 && pi->ki_q15 >= 0 &&
+           pi->out_limit_q15 > 0 && pi->out_limit_q15 <= 32767;
+}
+
+static bool valid_pwm(uint32_t period, uint32_t deadtime)
+{
+    return period >= 400u && deadtime >= MCU_HAL_FOC_DEADTIME_MIN_TICKS &&
+           deadtime < period / 2u;
+}
+
 static int32_t pi_step(mcu_hal_foc_pi_t *pi, int32_t err_q15)
 {
-    int32_t p_term = (pi->kp_q15 * err_q15) >> 15;
-    int32_t i_delta = (pi->ki_q15 * err_q15) >> 15;
-    int32_t next_i = clamp_i32(pi->integral + i_delta, -pi->out_limit_q15, pi->out_limit_q15);
-    int32_t out = p_term + next_i;
-    if (out > pi->out_limit_q15) {
-        out = pi->out_limit_q15;
-    } else if (out < -pi->out_limit_q15) {
-        out = -pi->out_limit_q15;
-    } else {
-        pi->integral = next_i;
-    }
-    return out;
+    int64_t p_term = q15_mul(pi->kp_q15, err_q15);
+    int64_t i_delta = q15_mul(pi->ki_q15, err_q15);
+    int64_t next_i = (int64_t)pi->integral + i_delta;
+    int64_t out;
+    if (next_i > pi->out_limit_q15) next_i = pi->out_limit_q15;
+    if (next_i < -pi->out_limit_q15) next_i = -pi->out_limit_q15;
+    out = p_term + next_i;
+    /* This is still independent-axis anti-windup, not vector limiting. */
+    if (out > pi->out_limit_q15) return pi->out_limit_q15;
+    if (out < -pi->out_limit_q15) return -pi->out_limit_q15;
+    pi->integral = (int32_t)next_i;
+    return (int32_t)out;
 }
 
 mcu_hal_status_t mcu_hal_foc_init(mcu_hal_foc_t *foc,
@@ -70,9 +90,12 @@ mcu_hal_status_t mcu_hal_foc_init(mcu_hal_foc_t *foc,
                                   int32_t kp_q15,
                                   int32_t ki_q15)
 {
-    if (!foc || pwm_period_ticks < 400u || deadtime_ticks < MCU_HAL_FOC_DEADTIME_MIN_TICKS)
-        return MCU_HAL_EINVAL;
+    if (!foc) return MCU_HAL_EINVAL;
     memset(foc, 0, sizeof(*foc));
+    if (!valid_pwm(pwm_period_ticks, deadtime_ticks) || kp_q15 < 0 || ki_q15 < 0) {
+        foc->fault_mask = MCU_HAL_FOC_FAULT_CONFIG;
+        return MCU_HAL_EINVAL;
+    }
     foc->pwm_period_ticks = pwm_period_ticks;
     foc->deadtime_ticks = deadtime_ticks;
     foc->max_current_q15 = 28000;
@@ -105,13 +128,21 @@ mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t 
     int32_t i_alpha, i_beta, s, c, id, iq;
     int32_t vd, vq, v_alpha, v_beta;
     int32_t va, vb, vc, vmin, vmax, voff, sqrt3_beta;
-    int32_t half_per, scale;
+    int32_t half_per, scale, ic;
     uint32_t du, dv, dw;
 
-    if (!foc || !in) return MCU_HAL_EINVAL;
+    if (!foc) return MCU_HAL_EINVAL;
+    if (!in || !valid_pwm(foc->pwm_period_ticks, foc->deadtime_ticks) ||
+        foc->max_current_q15 <= 0 || !valid_pi(&foc->pi_d) || !valid_pi(&foc->pi_q)) {
+        mcu_hal_foc_safe_stop(foc, MCU_HAL_FOC_FAULT_CONFIG);
+        return MCU_HAL_EINVAL;
+    }
+    /* Three-wire motor: reconstructed third phase must also be checked. */
+    ic = -(int32_t)in->ia_q15 - (int32_t)in->ib_q15;
 
     if (in->ia_q15 > foc->max_current_q15 || in->ia_q15 < -foc->max_current_q15 ||
-        in->ib_q15 > foc->max_current_q15 || in->ib_q15 < -foc->max_current_q15) {
+        in->ib_q15 > foc->max_current_q15 || in->ib_q15 < -foc->max_current_q15 ||
+        ic > foc->max_current_q15 || ic < -foc->max_current_q15) {
         mcu_hal_foc_safe_stop(foc, MCU_HAL_FOC_FAULT_OVERCURRENT);
         return MCU_HAL_ERANGE;
     }
@@ -170,13 +201,13 @@ mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t 
     scale = half_per - (int32_t)MCU_HAL_FOC_PWM_MIN_DUTY_TICKS;
     if (scale < 0) scale = 0;
 
-    du = clamp_u32((uint32_t)(half_per + ((va * scale) >> 15)),
+    du = clamp_u32((uint32_t)((int64_t)half_per + q15_mul(va, scale)),
                    MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
                    foc->pwm_period_ticks - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
-    dv = clamp_u32((uint32_t)(half_per + ((vb * scale) >> 15)),
+    dv = clamp_u32((uint32_t)((int64_t)half_per + q15_mul(vb, scale)),
                    MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
                    foc->pwm_period_ticks - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
-    dw = clamp_u32((uint32_t)(half_per + ((vc * scale) >> 15)),
+    dw = clamp_u32((uint32_t)((int64_t)half_per + q15_mul(vc, scale)),
                    MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
                    foc->pwm_period_ticks - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
 
