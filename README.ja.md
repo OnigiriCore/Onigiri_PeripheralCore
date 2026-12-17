@@ -1,3 +1,5 @@
+<img align="right" src="docs/icon.svg" width="104" alt="Onigiri_PeripheralCore">
+
 # Onigiri PeripheralCore
 
 PIC18、dsPIC33、PIC32CMの6型番で共通のC11 APIを使うためのライブラリです。クロックやピン設定は型番ごとに分け、通信のタイムアウト、エラー処理、CSの扱いを共通化しています。

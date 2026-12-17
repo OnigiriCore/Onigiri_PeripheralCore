@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Onigiri_PeripheralCore</title>
+  <rect width="120" height="120" rx="25" fill="#091528"/>
+  <path fill="white" d="M35 103H29C16 103 8 92 15 78Q29 50 45 27C53 15 67 15 75 27Q91 50 105 78C112 92 104 103 91 103H85V72Q85 63 76 63H44Q35 63 35 72Z"/>
+  <circle cx="60" cy="45" r="11" fill="#f91c13"/>
+  <g fill="none" stroke="#62f8a7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="50" y="74" width="20" height="20" rx="3"/><path d="M55 69v5m10-5v5M55 94v5m10-5v5M45 79h5m-5 10h5m20-10h5m-5 10h5"/>
+  </g>
+</svg>

@@ -1,3 +1,5 @@
+<img align="right" src="docs/icon.svg" width="104" alt="Onigiri_PeripheralCore">
+
 # Onigiri PeripheralCore
 
 **Portable C11 peripherals for PIC18, dsPIC33 and PIC32CM**
