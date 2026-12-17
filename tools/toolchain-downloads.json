@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-05",
+  "checksum_source": "Observed SHA-256 of the reviewed official HTTPS downloads; not a vendor signature.",
+  "downloads": {
+    "https://packs.download.microchip.com/Microchip.dsPIC33AK-MC_DFP.1.6.272.atpack": {
+      "sha256": "78ebe13293e5ad17c8ed4fbc7680bcc9f02e1981bc44272bafd307e8f14c32c5",
+      "bytes": 15265806
+    },
+    "https://packs.download.microchip.com/Microchip.PIC32CM-GC00_DFP.1.0.27.atpack": {
+      "sha256": "32e97eb12ede027b598d96213c01d8b47c5fa77a9e01a1ebef93b55d3644387f",
+      "bytes": 1693428
+    },
+    "https://packs.download.microchip.com/Microchip.PIC32CM-JH_DFP.1.7.296.atpack": {
+      "sha256": "48aeb788a8ccad7fc7440a0a357107e78d5fdd00ee850e811d99eb409d864b9c",
+      "bytes": 9512956
+    },
+    "https://packs.download.microchip.com/Microchip.PIC32CM-MC_DFP.1.5.244.atpack": {
+      "sha256": "eb571f953b9653c9a572686482e61ff55c3378e60e038345e7a02bb17e94b127",
+      "bytes": 2439066
+    },
+    "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/xc32-v6.00-full-install-linux-x64.tar.xz": {
+      "sha256": "a87e747a9df5cdc33069cd2bdcbac7e8d67e14fcaf3e75c46da831817f204eb4",
+      "bytes": 1370766380
+    },
+    "https://packs.download.microchip.com/Microchip.PIC18F-Q_DFP.1.30.487.atpack": {
+      "sha256": "aab6a1952c8e1a128f7039aaacf7266c76489e2d9e7b1b339fa04e87b78d1ef0",
+      "bytes": 40518923
+    },
+    "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/xc8-v4.00-full-install-linux-x64.tar.xz": {
+      "sha256": "a24104a8f1fa3dcd2e18d8e42c08485a6c26d5789960ed8bcc7e6bdc2c6b46c6",
+      "bytes": 97795808
+    },
+    "https://packs.download.microchip.com/Microchip.dsPIC33CK-MP_DFP.1.16.521.atpack": {
+      "sha256": "cb3aa6fc88ac83b1c46646b26ce6e5ee1d3682a45d291df5d4aee1885d9f3ede",
+      "bytes": 39389365
+    },
+    "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/xc-dsc-v4.00-full-install-linux64.tar.xz": {
+      "sha256": "4fa70007bf28e246c39ec280270f510a8e003993671297c412ccf8e57c8eacef",
+      "bytes": 83178084
+    }
+  }
+}

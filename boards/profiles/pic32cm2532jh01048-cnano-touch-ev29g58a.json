@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "profile_id": "pic32cm2532jh01048-cnano-touch-ev29g58a",
+  "target_device": "PIC32CM2532JH01048",
+  "qualification": "official_family_surrogate",
+  "profile_status": "PINMAP_PARTIAL",
+  "board": {
+    "vendor": "Microchip Technology",
+    "name": "PIC32CM JH01 Curiosity Nano+ Touch Evaluation Kit",
+    "part_numbers": ["EV29G58A"],
+    "mounted_device": "PIC32CM5164JH01048"
+  },
+  "hil": {
+    "exact_device_eligible": false,
+    "gate": "EXACT_HIL_BLOCKED",
+    "blocked_reasons": [
+      "board mounts PIC32CM5164JH01048, not PIC32CM2532JH01048",
+      "memory-SKU equivalence does not prove exact-device silicon behavior",
+      "surrogate execution cannot close the exact-device HIL gate"
+    ]
+  },
+  "debugger": {
+    "on_board": true,
+    "kind": "Nano debugger",
+    "interfaces": ["program/debug", "USB CDC", "DGI GPIO"]
+  },
+  "power": {
+    "source": "USB through Nano debugger",
+    "target_voltage_v": {"notes": "record actual target voltage"},
+    "notes": ["CAN/LIN and touch circuitry may reserve board pins"]
+  },
+  "signals": {
+    "pwm": [
+      {
+        "instance": 0,
+        "channel": 0,
+        "peripheral": "TCC0/WO[0]",
+        "mcu_pin": "PA08",
+        "board_locator": "Curiosity Nano edge PA08; board pinout confirmation required",
+        "probe_state": "planned"
+      }
+    ]
+  },
+  "authority": [
+    {
+      "kind": "official_product_page",
+      "title": "PIC32CM JH01 Curiosity Nano+ Touch Evaluation Kit",
+      "url": "https://www.microchip.com/en-us/development-tool/ev29g58a",
+      "retrieved": "2026-08-21"
+    }
+  ],
+  "surrogate_delta": {
+    "target_device": "PIC32CM2532JH01048",
+    "mounted_device": "PIC32CM5164JH01048",
+    "shared_claims": ["JH01 family", "48-pin package"],
+    "required_proofs": [
+      "device-ID handling",
+      "memory map comparison",
+      "errata comparison",
+      "TCC and pinmux equality"
+    ]
+  }
+}

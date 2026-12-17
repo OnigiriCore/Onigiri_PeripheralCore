@@ -1,0 +1,95 @@
+{
+  "acceptance": {
+    "hil": "Measured board evidence exists and authority is EXACT; surrogate evidence remains exploratory.",
+    "performance": "FAE records CPU load, memory, latency, throughput, and electrical measurements; no implicit equivalence claim.",
+    "static": "All selected exact vendor gates pass on one source commit."
+  },
+  "assessment_id": "07772700bd7ca2867d0f",
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "hil_state": "NOT_RUN",
+  "schema_version": "1.2",
+  "scope": [
+    {
+      "evidence": [
+        "compiler identity",
+        "DFP identity",
+        "ELF",
+        "HEX",
+        "source fingerprint"
+      ],
+      "gate": "P0",
+      "name": "Exact vendor compile/link"
+    },
+    {
+      "evidence": [
+        "programmer log",
+        "reset entry",
+        "pin ownership"
+      ],
+      "gate": "P1",
+      "name": "Board startup and safe GPIO defaults"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "ADC migrated application proof"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "I2C migrated application proof"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "SPI migrated application proof"
+    },
+    {
+      "evidence": [
+        "DMA channel mapping",
+        "IRQ completion",
+        "alignment",
+        "throughput",
+        "CPU load"
+      ],
+      "gate": "P3",
+      "name": "True DMA executor and interrupt proof"
+    }
+  ],
+  "target": {
+    "architecture": "dsPIC33A",
+    "board_authority": "SURROGATE_EXPLORATORY",
+    "device": "dsPIC33AK128MC105",
+    "evaluation_hardware": "EV74H48A + EV02G02A",
+    "gaps": [
+      "Detected unsupported API scope must be resolved",
+      "No proven Migration Accelerator DMA executor for this target",
+      "Selected evaluation hardware is a family/package surrogate"
+    ],
+    "native_landing": [
+      "native_mcu_hal",
+      "MCC/native selection by FAE"
+    ],
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+    "reasons": [
+      "No positive project-level target recommendation is authorized"
+    ],
+    "static_fit_score": 0,
+    "status": "BLOCKED_STATIC",
+    "target": "ak",
+    "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+  }
+}

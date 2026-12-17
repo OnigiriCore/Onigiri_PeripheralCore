@@ -1,0 +1,23 @@
+{
+  "board_hil": "NOT_RUN",
+  "classification": "BLOCKED",
+  "classification_counts": {
+    "AUTO": 4,
+    "AUTO_WITH_SERVICE": 0,
+    "BLOCKED": 6,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NEEDS_ADAPTATION": 0,
+    "NEEDS_DMA_BACKEND": 3
+  },
+  "effort_band": "XL",
+  "fixture": "stm32h753zit6-connected-gateway",
+  "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+  "recognized_fraction": 1.0,
+  "schema_version": 1,
+  "source_device": "STM32H753ZIT6",
+  "source_family": "STM32H7",
+  "top_target": "ak",
+  "top_target_device": "dsPIC33AK128MC105",
+  "top_target_static_fit_score": 0,
+  "top_target_status": "BLOCKED_STATIC"
+}

@@ -1,0 +1,11 @@
+{
+  "source_device": "STM32L476RGT6",
+  "target_device": "PIC32CM1216MC00048",
+  "accelerator_previous_fixture_prediction": "AUTO_WITH_SERVICE",
+  "actual_full_project_prediction_before_fix": "NEEDS_ADAPTATION",
+  "actual_static_port": "EXPECTED_VENDOR_BUILD",
+  "preserved": ["HAL_SPI_TransmitReceive_IT", "HAL_I2C_Mem_Read_IT", "HAL_ADC_Start_IT", "STM32 completion callbacks"],
+  "adapted": ["service-driven progress", "clock/pin/instance binding", "ADC calibration", "I2C filters", "watchdog policy"],
+  "unresolved": ["hardware IRQ latency", "board HIL", "performance equivalence"],
+  "board_hil": "NOT_RUN"
+}

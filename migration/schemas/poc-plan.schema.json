@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Migration PoC Plan",
+  "type": "object",
+  "required": [
+    "assessment_id",
+    "target",
+    "scope",
+    "acceptance",
+    "hil_state"
+  ],
+  "properties": {
+    "hil_state": {
+      "enum": [
+        "NOT_RUN",
+        "PARTIAL",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "gate",
+          "name",
+          "evidence"
+        ]
+      }
+    }
+  }
+}

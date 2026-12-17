@@ -1,0 +1,125 @@
+{
+  "rules": [
+    {
+      "id": "stm32-gpio-mask-review",
+      "regex": "^STM32_GPIO_MASK_REVIEW$",
+      "classification": "NEEDS_ADAPTATION",
+      "category": "platform_glue",
+      "reason_code": "GPIO_MASK_SEMANTICS_REQUIRE_REVIEW",
+      "description": "Multi-pin or unresolved GPIO masks require reviewed target bindings. Atomic STM32 port updates are not implied by sequential native pin writes."
+    },
+    {
+      "category": "core_hal",
+      "classification": "AUTO",
+      "description": "Supported by the blocking STM32 source-migration profile.",
+      "id": "stm32-core-auto",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "regex": "^HAL_(GPIO_(Init|DeInit|ReadPin|WritePin|TogglePin)|SPI_(Init|DeInit|Transmit|Receive|TransmitReceive|GetState|GetError)|I2C_(Init|DeInit|Master_Transmit|Master_Receive|Mem_Read|Mem_Write|GetState|GetError)|ADC_(Init|DeInit|ConfigChannel|Start|PollForConversion|GetValue|Stop)|TIM_PWM_(Init|ConfigChannel|Start|Stop|DeInit)|Init|GetTick|Delay)$"
+    },
+    {
+      "category": "async_it",
+      "classification": "AUTO_WITH_SERVICE",
+      "description": "Source API can be retained when the portable service-driven async executor is integrated; hardware IRQ latency equivalence is not claimed.",
+      "id": "stm32-it-service",
+      "reason_code": "ASYNC_SERVICE_REQUIRED",
+      "regex": "^HAL_(SPI_(Transmit|Receive|TransmitReceive)_IT|I2C_(Master_Transmit|Master_Receive|Mem_Read|Mem_Write)_IT|ADC_(Start|Stop)_IT)$"
+    },
+    {
+      "category": "async_callback",
+      "classification": "AUTO_WITH_SERVICE",
+      "description": "The callback name can be retained by the service-driven compatibility profile.",
+      "id": "stm32-service-callbacks",
+      "reason_code": "CALLBACK_RETAINED_WITH_SERVICE",
+      "regex": "^HAL_(SPI_(TxCplt|RxCplt|TxRxCplt|Error)Callback|I2C_(MasterTxCplt|MasterRxCplt|MemRxCplt|MemTxCplt|Error)Callback|ADC_(ConvCplt|Error)Callback)$"
+    },
+    {
+      "category": "dma",
+      "classification": "NEEDS_DMA_BACKEND",
+      "description": "The call shape is recognized, but a real target DMA executor must be implemented and proven; polling is not accepted as DMA.",
+      "id": "stm32-dma-backend",
+      "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED",
+      "regex": "^(HAL_(SPI_(Transmit|Receive|TransmitReceive)_DMA|I2C_(Master_Transmit|Master_Receive|Mem_Read|Mem_Write)_DMA|ADC_(Start|Stop)_DMA|TIM_PWM_Start_DMA|DMA_(Init|IRQHandler))|__HAL_LINKDMA)$"
+    },
+    {
+      "category": "pwm",
+      "classification": "AUTO",
+      "description": "The compare-update macro is supported by the STM32 compatibility profile.",
+      "id": "stm32-compat-macro-auto",
+      "reason_code": "SUPPORTED_COMPARE_COMPAT_MACRO",
+      "regex": "^__HAL_TIM_SET_COMPARE$"
+    },
+    {
+      "category": "wdt",
+      "classification": "NEEDS_ADAPTATION",
+      "description": "STM32 prescaler/reload and enable policy are not portable; target watchdog configuration and reset evidence require explicit adaptation.",
+      "id": "stm32-watchdog-policy",
+      "reason_code": "WATCHDOG_POLICY_NOT_PORTABLE",
+      "regex": "^HAL_IWDG_(Init|Refresh)$"
+    },
+    {
+      "category": "platform_glue",
+      "classification": "NEEDS_ADAPTATION",
+      "description": "Clock, MSP, NVIC, or hardware IRQ glue must be replaced by explicit target clock, pin, and interrupt bindings.",
+      "id": "stm32-platform-glue",
+      "reason_code": "STM32_PLATFORM_GLUE_REQUIRES_TARGET_BINDING",
+      "regex": "^(HAL_(MspInit|[A-Za-z0-9_]+_Msp(Init|DeInit)|RCC[A-Za-z0-9_]*|PWR[A-Za-z0-9_]*|NVIC[A-Za-z0-9_]*|IncTick|[A-Za-z0-9_]+_IRQHandler)|__HAL_(RCC|PWR)_[A-Za-z0-9_]+|STM32_(SYSTEM_CLOCK_CONFIG|MSP_GLUE|RCC_GLUE|NVIC_GLUE|IRQ_GLUE))$"
+    },
+    {
+      "category": "dma",
+      "classification": "NEEDS_DMA_BACKEND",
+      "description": "CubeMX DMA-link glue requires a proven target DMA executor and target-specific channel/request mapping.",
+      "id": "stm32-dma-glue",
+      "reason_code": "STM32_DMA_LINK_REQUIRES_TARGET_EXECUTOR",
+      "regex": "^STM32_DMA_LINK_GLUE$"
+    },
+    {
+      "category": "advanced_hal",
+      "classification": "NEEDS_ADAPTATION",
+      "description": "The accelerator recognizes the API but does not guarantee equivalent target semantics.",
+      "id": "stm32-common-adapt",
+      "reason_code": "ADVANCED_SEMANTICS_NOT_IN_PORTABLE_PROFILE",
+      "regex": "^HAL_(I2C(IsDeviceReady|_Master_Seq_.*)|I2CEx_Config(Analog|Digital)Filter|ADCEx_Calibration_Start|GPIO_EXTI_.*|TIM_PWM_(Start|Stop)_IT|TIM_Encoder_.*|TIMEx_.*)$"
+    },
+    {
+      "category": "out_of_scope_peripheral",
+      "classification": "BLOCKED",
+      "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+      "id": "unsupported-peripheral",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "regex": "^HAL_(UART|USART|LPUART|CAN|FDCAN|ETH|PCD|HCD|SD|MMC|SAI|I2S|HRTIM|LTDC|DCMI|FMC|QSPI|OSPI|RNG|CRYP|HASH|JPEG|DFSDM|CORDIC|FMAC)_.*$"
+    },
+    {
+      "category": "unknown_stm32_hal",
+      "classification": "NEEDS_ADAPTATION",
+      "description": "The STM32 HAL call is not covered by the current rule set.",
+      "id": "stm32-unknown",
+      "reason_code": "UNRECOGNIZED_STM32_HAL_API",
+      "regex": "^HAL_.*$"
+    },
+    {
+      "category": "stm32_private_macro",
+      "classification": "NEEDS_ADAPTATION",
+      "description": "The STM32 private HAL macro requires target-specific review.",
+      "id": "stm32-private-macro-unknown",
+      "reason_code": "UNRECOGNIZED_STM32_PRIVATE_MACRO",
+      "regex": "^__HAL_.*$"
+    },
+    {
+      "category": "stm32_ll",
+      "classification": "NEEDS_ADAPTATION",
+      "description": "STM32 LL code is register-oriented and requires a target-specific conversion.",
+      "id": "stm32-ll",
+      "reason_code": "DIRECT_STM32_LL_DEPENDENCY",
+      "regex": "^LL_.*$"
+    },
+    {
+      "category": "cmsis_driver",
+      "classification": "AUTO",
+      "description": "Supported by the CMSIS-Driver migration front end.",
+      "id": "cmsis-driver",
+      "reason_code": "SUPPORTED_CMSIS_DRIVER_PROFILE",
+      "regex": "^Driver_(GPIO|SPI|I2C)[0-9]+\\.(Initialize|Uninitialize|PowerControl|Setup|SetDirection|SetOutputMode|SetPullResistor|SetEventTrigger|SetOutput|GetInput|Send|Receive|Transfer|GetDataCount|Control|GetStatus|MasterTransmit|MasterReceive)$"
+    }
+  ],
+  "schema_version": "1.1"
+}

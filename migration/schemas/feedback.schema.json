@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Anonymized Migration Outcome",
+  "type": "object",
+  "properties": {
+    "source_vendor": {
+      "type": "string"
+    },
+    "source_family": {
+      "type": "string"
+    },
+    "api_profile": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target": {
+      "type": "string"
+    },
+    "assessment_classification": {
+      "type": "string"
+    },
+    "estimated_effort_band": {
+      "enum": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "NOT_ASSESSED"
+      ]
+    },
+    "actual_effort_band": {
+      "enum": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "NOT_ASSESSED"
+      ]
+    },
+    "static_result": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT_RUN"
+      ]
+    },
+    "hil_result": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "NOT_RUN"
+      ]
+    },
+    "failure_reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

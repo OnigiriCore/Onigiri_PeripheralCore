@@ -1,0 +1,11 @@
+{
+  "source_device": "STM32G474RET6",
+  "target_device": "dsPIC33CK256MP508",
+  "accelerator_previous_fixture_prediction": "NEEDS_ADAPTATION",
+  "actual_full_project_prediction_before_fix": "NEEDS_ADAPTATION",
+  "actual_static_port": "EXPECTED_VENDOR_BUILD_WITH_DECLARED_GAPS",
+  "preserved": ["HAL_SPI blocking", "HAL_ADC callback shape", "HAL_TIM_PWM high-side", "center-aligned intent"],
+  "adapted": ["ADC circular DMA to service-driven sampling", "clock/pin/instance binding", "ADC calibration"],
+  "unresolved": ["complementary PWM", "dead time", "fault input", "DMA throughput", "motor-control stability", "board HIL"],
+  "board_hil": "NOT_RUN"
+}

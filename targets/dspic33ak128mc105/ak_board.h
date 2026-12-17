@@ -1,0 +1,23 @@
+#ifndef DSPIC33AK_BOARD_H
+#define DSPIC33AK_BOARD_H
+
+#include <stdint.h>
+#include "mcu_hal/gpio.h"
+
+#define AK_DEVICE_NAME "dsPIC33AK128MC105"
+#define AK_FOSC_HZ UINT32_C(8000000)
+#define AK_FCY_HZ UINT32_C(4000000)
+#define AK_SPI_CS ((mcu_hal_gpio_t)UINT16_C(0x0400))
+#define AK_SPI_CS_MASK UINT32_C(0x0008)
+#define AK_SPI_SDO_MASK UINT32_C(0x0001)
+#define AK_SPI_SCK_MASK UINT32_C(0x0002)
+#define AK_SPI_SDI_MASK UINT32_C(0x0004)
+#define AK_SPI_SDO_RP UINT8_C(49)
+#define AK_SPI_SCK_RP UINT8_C(50)
+#define AK_SPI_SDI_RP UINT8_C(51)
+#define AK_SPI_SDO_FUNCTION UINT8_C(13)
+#define AK_SPI_SCK_FUNCTION UINT8_C(14)
+#define AK_ADC1_AN0_MASK UINT32_C(0x0004)
+#define AK_ADC_CHANNEL UINT8_C(0)
+
+#endif

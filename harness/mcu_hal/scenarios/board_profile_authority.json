@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scenario_id": "board-profile-authority-v1",
+  "invariants": [
+    "one profile exists for every selected exact target device",
+    "exact-device profiles mount the exact target device",
+    "official family surrogates mount a different explicitly named device",
+    "surrogate profiles are never exact-device HIL eligible",
+    "surrogate profiles list the missing comparison proofs",
+    "every PWM signal has a planned or verified probe locator",
+    "only official Microchip product pages are accepted as base board authority",
+    "HIL acceptance requires measured evidence and cannot be inferred from static compile"
+  ]
+}

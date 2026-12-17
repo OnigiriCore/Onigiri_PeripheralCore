@@ -1,0 +1,4 @@
+{
+  "prefer_arm_native": true,
+  "requires_exact_evaluation_board": true
+}

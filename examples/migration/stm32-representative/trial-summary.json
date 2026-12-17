@@ -1,0 +1,100 @@
+{
+  "hil_state": "NOT_RUN",
+  "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+  "schema_version": 1,
+  "source_date_epoch": 1787356800,
+  "trials": [
+    {
+      "board_hil": "NOT_RUN",
+      "classification": "NEEDS_ADAPTATION",
+      "classification_counts": {
+        "AUTO": 16,
+        "AUTO_WITH_SERVICE": 0,
+        "BLOCKED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NEEDS_ADAPTATION": 2,
+        "NEEDS_DMA_BACKEND": 0
+      },
+      "effort_band": "S",
+      "fixture": "stm32f446ret6-blocking-control",
+      "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+      "recognized_fraction": 1.0,
+      "schema_version": 1,
+      "source_device": "STM32F446RET6",
+      "source_family": "STM32F4",
+      "top_target": "mc",
+      "top_target_device": "PIC32CM1216MC00048",
+      "top_target_static_fit_score": 92,
+      "top_target_status": "FIT_WITH_ADAPTATION"
+    },
+    {
+      "board_hil": "NOT_RUN",
+      "classification": "NEEDS_ADAPTATION",
+      "classification_counts": {
+        "AUTO": 5,
+        "AUTO_WITH_SERVICE": 0,
+        "BLOCKED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NEEDS_ADAPTATION": 2,
+        "NEEDS_DMA_BACKEND": 1
+      },
+      "effort_band": "M",
+      "fixture": "stm32g474ret6-motor-control",
+      "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+      "recognized_fraction": 1.0,
+      "schema_version": 1,
+      "source_device": "STM32G474RET6",
+      "source_family": "STM32G4",
+      "top_target": "ck",
+      "top_target_device": "dsPIC33CK256MP508",
+      "top_target_static_fit_score": 67,
+      "top_target_status": "FAE_DMA_VALIDATION_REQUIRED"
+    },
+    {
+      "board_hil": "NOT_RUN",
+      "classification": "BLOCKED",
+      "classification_counts": {
+        "AUTO": 4,
+        "AUTO_WITH_SERVICE": 0,
+        "BLOCKED": 6,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NEEDS_ADAPTATION": 0,
+        "NEEDS_DMA_BACKEND": 3
+      },
+      "effort_band": "XL",
+      "fixture": "stm32h753zit6-connected-gateway",
+      "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+      "recognized_fraction": 1.0,
+      "schema_version": 1,
+      "source_device": "STM32H753ZIT6",
+      "source_family": "STM32H7",
+      "top_target": "ak",
+      "top_target_device": "dsPIC33AK128MC105",
+      "top_target_static_fit_score": 0,
+      "top_target_status": "BLOCKED_STATIC"
+    },
+    {
+      "board_hil": "NOT_RUN",
+      "classification": "NEEDS_ADAPTATION",
+      "classification_counts": {
+        "AUTO": 5,
+        "AUTO_WITH_SERVICE": 3,
+        "BLOCKED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NEEDS_ADAPTATION": 2,
+        "NEEDS_DMA_BACKEND": 0
+      },
+      "effort_band": "M",
+      "fixture": "stm32l476rgt6-interrupt-sensor",
+      "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+      "recognized_fraction": 1.0,
+      "schema_version": 1,
+      "source_device": "STM32L476RGT6",
+      "source_family": "STM32L4",
+      "top_target": "mc",
+      "top_target_device": "PIC32CM1216MC00048",
+      "top_target_static_fit_score": 92,
+      "top_target_status": "FIT_WITH_ADAPTATION"
+    }
+  ]
+}

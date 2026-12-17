@@ -1,0 +1,10 @@
+# Minimal CubeMX-style scanner fixture; not a complete generated project.
+Mcu.Family=STM32F4
+Mcu.Name=STM32F446RET6
+Mcu.Package=LQFP64
+ProjectManager.ProjectName=STM32F446RET6_Blocking_Control
+SPI1.Mode=Full_Duplex_Master
+I2C1.I2C_Mode=I2C
+ADC1.Resolution=ADC_RESOLUTION_12B
+TIM3.Channel-PWM_Generation1=TIM_CHANNEL_1
+IWDG.Window=IWDG_WINDOW_DISABLE

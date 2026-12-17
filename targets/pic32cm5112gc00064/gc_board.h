@@ -1,0 +1,13 @@
+#ifndef PIC32CM_GC_BOARD_H
+#define PIC32CM_GC_BOARD_H
+
+#include <stdint.h>
+#include "mcu_hal/gpio.h"
+
+#define PIC32CM_GC_DEVICE_NAME "PIC32CM5112GC00064"
+#define PIC32CM_GC_CORE_CLOCK_HZ UINT32_C(48000000)
+#define PIC32CM_GC_SERCOM_CLOCK_HZ UINT32_C(48000000)
+#define PIC32CM_GC_SPI_CS ((mcu_hal_gpio_t)UINT16_C(0x0320))
+#define PIC32CM_GC_ADC_CHANNEL UINT8_C(4)
+
+#endif

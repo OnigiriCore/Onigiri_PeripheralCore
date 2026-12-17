@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "pic18f56q35-cnano-ev55p36a",
+      "target_device": "PIC18F56Q35",
+      "path": "profiles/pic18f56q35-cnano-ev55p36a.json",
+      "qualification": "exact_device",
+      "hil_gate": "HIL_NOT_RUN"
+    },
+    {
+      "profile_id": "dspic33ck256mp508-curiosity-dm330030",
+      "target_device": "dsPIC33CK256MP508",
+      "path": "profiles/dspic33ck256mp508-curiosity-dm330030.json",
+      "qualification": "exact_device",
+      "hil_gate": "HIL_NOT_RUN"
+    },
+    {
+      "profile_id": "dspic33ak128mc105-curiosity-ev74h48a-ev02g02a",
+      "target_device": "dsPIC33AK128MC105",
+      "path": "profiles/dspic33ak128mc105-curiosity-ev74h48a-ev02g02a.json",
+      "qualification": "official_family_surrogate",
+      "hil_gate": "EXACT_HIL_BLOCKED"
+    },
+    {
+      "profile_id": "pic32cm2532jh01048-cnano-touch-ev29g58a",
+      "target_device": "PIC32CM2532JH01048",
+      "path": "profiles/pic32cm2532jh01048-cnano-touch-ev29g58a.json",
+      "qualification": "official_family_surrogate",
+      "hil_gate": "EXACT_HIL_BLOCKED"
+    },
+    {
+      "profile_id": "pic32cm1216mc00048-curiosity-pro-ev15n46a",
+      "target_device": "PIC32CM1216MC00048",
+      "path": "profiles/pic32cm1216mc00048-curiosity-pro-ev15n46a.json",
+      "qualification": "exact_device",
+      "hil_gate": "HIL_NOT_RUN"
+    },
+    {
+      "profile_id": "pic32cm5112gc00064-curiosity-pro-ev17v75a",
+      "target_device": "PIC32CM5112GC00064",
+      "path": "profiles/pic32cm5112gc00064-curiosity-pro-ev17v75a.json",
+      "qualification": "official_family_surrogate",
+      "hil_gate": "EXACT_HIL_BLOCKED"
+    }
+  ]
+}

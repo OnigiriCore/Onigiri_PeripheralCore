@@ -1,0 +1,5 @@
+{
+  "requires_dsp": true,
+  "requires_high_speed_pwm": true,
+  "requires_exact_evaluation_board": false
+}

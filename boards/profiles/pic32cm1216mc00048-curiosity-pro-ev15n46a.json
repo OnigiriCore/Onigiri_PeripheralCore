@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "profile_id": "pic32cm1216mc00048-curiosity-pro-ev15n46a",
+  "target_device": "PIC32CM1216MC00048",
+  "qualification": "exact_device",
+  "profile_status": "PINMAP_PARTIAL",
+  "board": {
+    "vendor": "Microchip Technology",
+    "name": "PIC32CM MC00 Curiosity Pro Evaluation Kit",
+    "part_numbers": ["EV15N46A"],
+    "mounted_device": "PIC32CM1216MC00048"
+  },
+  "hil": {
+    "exact_device_eligible": true,
+    "gate": "HIL_NOT_RUN",
+    "blocked_reasons": [
+      "PA08/TCC0 board-header locator must be confirmed from the design files",
+      "electrical timing has not been measured"
+    ]
+  },
+  "debugger": {
+    "on_board": true,
+    "kind": "MPLAB on-board programmer/debugger",
+    "interfaces": ["program/debug", "Arduino headers", "GPIO headers"]
+  },
+  "power": {
+    "source": "board USB/external according to user guide",
+    "target_voltage_v": {"notes": "record target VDD and I/O domain"},
+    "notes": ["Disconnect conflicting shield loads during first PWM characterization"]
+  },
+  "signals": {
+    "pwm": [
+      {
+        "instance": 0,
+        "channel": 0,
+        "peripheral": "TCC0/WO[0]",
+        "mcu_pin": "PA08",
+        "board_locator": "Curiosity Pro GPIO/Arduino header; schematic confirmation required",
+        "probe_state": "planned"
+      }
+    ]
+  },
+  "authority": [
+    {
+      "kind": "official_product_page",
+      "title": "PIC32CM MC00 Curiosity Pro Evaluation Kit",
+      "url": "https://www.microchip.com/en-us/development-tool/ev15n46a",
+      "retrieved": "2026-08-21"
+    }
+  ],
+  "surrogate_delta": null
+}

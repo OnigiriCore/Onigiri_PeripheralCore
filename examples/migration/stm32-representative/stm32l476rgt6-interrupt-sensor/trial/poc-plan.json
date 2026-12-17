@@ -1,0 +1,94 @@
+{
+  "acceptance": {
+    "hil": "Measured board evidence exists and authority is EXACT; surrogate evidence remains exploratory.",
+    "performance": "FAE records CPU load, memory, latency, throughput, and electrical measurements; no implicit equivalence claim.",
+    "static": "All selected exact vendor gates pass on one source commit."
+  },
+  "assessment_id": "4900cb795d4a8813eb1f",
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "hil_state": "NOT_RUN",
+  "schema_version": "1.2",
+  "scope": [
+    {
+      "evidence": [
+        "compiler identity",
+        "DFP identity",
+        "ELF",
+        "HEX",
+        "source fingerprint"
+      ],
+      "gate": "P0",
+      "name": "Exact vendor compile/link"
+    },
+    {
+      "evidence": [
+        "programmer log",
+        "reset entry",
+        "pin ownership"
+      ],
+      "gate": "P1",
+      "name": "Board startup and safe GPIO defaults"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "ADC migrated application proof"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "GPIO migrated application proof"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "I2C migrated application proof"
+    },
+    {
+      "evidence": [
+        "native-vs-migrated behavior",
+        "requested-vs-measured",
+        "error-path result"
+      ],
+      "gate": "P2",
+      "name": "SPI migrated application proof"
+    }
+  ],
+  "target": {
+    "architecture": "PIC32CM Cortex-M",
+    "board_authority": "EXACT_NOT_RUN",
+    "device": "PIC32CM1216MC00048",
+    "evaluation_hardware": "EV15N46A",
+    "gaps": [
+      "Target adaptation remains for: wdt",
+      "STM32 watchdog prescaler/reload and enable policy require target-specific authority"
+    ],
+    "native_landing": [
+      "native_mcu_hal",
+      "Harmony/native selection by FAE"
+    ],
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pwm_profile": "SINGLE_OUTPUT_TCC0_WO0",
+    "reasons": [
+      "Portable service-driven async path is available",
+      "Architecture is familiar to ARM application teams",
+      "Exact-device evaluation hardware is selected for later HIL"
+    ],
+    "static_fit_score": 92,
+    "status": "FIT_WITH_ADAPTATION",
+    "target": "mc",
+    "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+  }
+}

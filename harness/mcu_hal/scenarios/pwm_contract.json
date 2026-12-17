@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scenario_id": "pwm-contract-v1",
+  "invariants": [
+    "frequency_hz is nonzero",
+    "duty_ppm is in [0,1000000]",
+    "whole operation timeout is valid",
+    "actual carrier frequency never exceeds the request when fail-safe planning is enabled",
+    "period and compare values are returned to the caller",
+    "compare_ticks never exceeds period_ticks",
+    "center alignment accounts for the up/down carrier factor",
+    "unsupported alignment, polarity or stop semantics return ENOTSUP rather than approximation",
+    "stop drives the configured safe state before peripheral ownership is released"
+  ],
+  "negative_cases": [
+    "zero frequency",
+    "duty above 100 percent",
+    "zero timeout",
+    "requested frequency below timer range",
+    "center alignment on edge-only hardware",
+    "high-impedance stop on a target that cannot disconnect its output"
+  ]
+}

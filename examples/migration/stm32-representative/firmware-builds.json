@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "real-stm32-firmware-build",
+  "targets": [
+    {
+      "key": "f446",
+      "device": "STM32F446RET6",
+      "board": "NUCLEO-F446RE",
+      "pattern": "blocking GPIO/SPI/I2C/ADC/PWM/IWDG",
+      "stm32cube_repository": "https://github.com/STMicroelectronics/STM32CubeF4.git",
+      "stm32cube_commit": "89e6d4466578bc9eab83de8fcd1e397ceb5e5cc9"
+    },
+    {
+      "key": "l476",
+      "device": "STM32L476RGT6",
+      "board": "NUCLEO-L476RG",
+      "pattern": "interrupt-driven SPI/I2C/ADC plus IWDG",
+      "stm32cube_repository": "https://github.com/STMicroelectronics/STM32CubeL4.git",
+      "stm32cube_commit": "71b07053b8550d74d413c86820bffc3e4b844c5f"
+    },
+    {
+      "key": "g474",
+      "device": "STM32G474RET6",
+      "board": "NUCLEO-G474RE",
+      "pattern": "ADC DMA plus complementary PWM and SPI",
+      "stm32cube_repository": "https://github.com/STMicroelectronics/STM32CubeG4.git",
+      "stm32cube_commit": "140db648b016ba49b05ca790b5b66e3477807839"
+    }
+  ],
+  "excluded": [
+    {
+      "device": "STM32H753ZIT6",
+      "reason": "Explicitly excluded from real firmware build scope"
+    }
+  ],
+  "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+  "board_hil": "NOT_RUN",
+  "flash_programming": "NOT_RUN"
+}

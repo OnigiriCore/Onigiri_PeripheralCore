@@ -1,0 +1,11 @@
+# Minimal CubeMX-style scanner fixture; not a complete generated project.
+Mcu.Family=STM32G4
+Mcu.Name=STM32G474RET6
+Mcu.Package=LQFP64
+ProjectManager.ProjectName=STM32G474RET6_Motor_Control
+ADC1.Resolution=ADC_RESOLUTION_12B
+TIM1.Channel-PWM_Generation1=TIM_CHANNEL_1
+SPI1.Mode=Full_Duplex_Master
+Dma.ADC1.0.RequestParameters=ADC1,DMA1_Channel1,PERIPH_TO_MEMORY,ADC,LOW
+NVIC.DMA1_Channel1_IRQn=true:5:0:true:false:true:true:true:true
+NVIC.TIM1_UP_TIM16_IRQn=true:6:0:true:false:true:true:true:true

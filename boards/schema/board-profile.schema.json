@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.example/mcu-hal/board-profile.schema.json",
+  "title": "MCU HAL Evaluation Board Profile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile_id",
+    "target_device",
+    "qualification",
+    "profile_status",
+    "board",
+    "hil",
+    "debugger",
+    "power",
+    "signals",
+    "authority",
+    "surrogate_delta"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "profile_id": {"type": "string", "minLength": 1},
+    "target_device": {"type": "string", "minLength": 1},
+    "qualification": {"enum": ["exact_device", "official_family_surrogate"]},
+    "profile_status": {"enum": ["PINMAP_PARTIAL", "STATIC_READY", "PINMAP_VERIFIED_PREHIL"]},
+    "board": {
+      "type": "object",
+      "required": ["vendor", "name", "part_numbers", "mounted_device"],
+      "properties": {
+        "vendor": {"const": "Microchip Technology"},
+        "name": {"type": "string"},
+        "part_numbers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "mounted_device": {"type": "string"}
+      }
+    },
+    "hil": {
+      "type": "object",
+      "required": ["exact_device_eligible", "gate", "blocked_reasons"],
+      "properties": {
+        "exact_device_eligible": {"type": "boolean"},
+        "gate": {"enum": ["HIL_NOT_RUN", "EXACT_HIL_BLOCKED"]},
+        "blocked_reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "debugger": {"type": "object"},
+    "power": {"type": "object"},
+    "signals": {"type": "object", "required": ["pwm"]},
+    "authority": {"type": "array", "minItems": 1},
+    "surrogate_delta": {"type": ["object", "null"]}
+  }
+}

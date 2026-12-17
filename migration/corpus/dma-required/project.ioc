@@ -1,0 +1,6 @@
+ProjectManager.ProjectName=dma_required
+Mcu.Family=STM32H7
+Mcu.Name=STM32H743ZITx
+Dma.SPI1_TX.0.Instance=DMA1_Stream0
+Dma.SPI1_RX.1.Instance=DMA1_Stream1
+Dma.ADC1.2.Instance=DMA1_Stream2

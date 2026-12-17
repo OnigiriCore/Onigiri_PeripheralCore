@@ -1,0 +1,23 @@
+#ifndef PIC32CM_MC_BOARD_H
+#define PIC32CM_MC_BOARD_H
+
+#include <stdint.h>
+#include "mcu_hal/gpio.h"
+
+#define PIC32CM_MC_DEVICE_NAME "PIC32CM1216MC00048"
+#define PIC32CM_MC_CORE_CLOCK_HZ UINT32_C(4000000)
+#define PIC32CM_MC_SERCOM_CLOCK_HZ UINT32_C(4000000)
+#define PIC32CM_MC_SPI_CS ((mcu_hal_gpio_t)UINT16_C(0x0310))
+#define PIC32CM_MC_SPI_GCLK_ID UINT8_C(19)
+#define PIC32CM_MC_I2C_GCLK_ID UINT8_C(20)
+#define PIC32CM_MC_ADC_GCLK_ID UINT8_C(28)
+#define PIC32CM_MC_ADC_CHANNEL UINT8_C(0)
+
+/* Package-level migration status GPIO. Board header location remains HIL-open. */
+#define PIC32CM_MC_GPIO_STATUS ((mcu_hal_gpio_t)UINT16_C(0x0013)) /* PA19 */
+#define PIC32CM_MC_GPIO_STATUS_PIN UINT8_C(19)
+
+#define PIC32CM_MC_PWM_CLOCK_HZ UINT32_C(4000000)
+#define PIC32CM_MC_PWM_MAX_PERIOD UINT32_C(0x00FFFFFF)
+
+#endif

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCU HAL Harness Failure Record",
+  "type": "object",
+  "required": [
+    "schema_version", "failure_id", "run_id", "actor", "object", "action",
+    "mutation_permitted", "command", "returncode", "output_sha256",
+    "output_tail", "promotion_requires_human_review"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "failure_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "mutation_permitted": {"const": false},
+    "promotion_requires_human_review": {"const": true},
+    "returncode": {"type": "integer"},
+    "command": {"type": "array", "items": {"type": "string"}},
+    "output_tail": {"type": "array", "items": {"type": "string"}}
+  }
+}

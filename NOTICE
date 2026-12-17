@@ -1,0 +1,15 @@
+Onigiri PeripheralCore
+Derived from OpenPeripheralCore
+Copyright 2026 nekonoe41
+
+Original project code and documentation are licensed under Apache License 2.0.
+This project is not affiliated with or endorsed by the MCU or board vendors.
+
+Arm CMSIS-Driver declarations:
+  Copyright (c) 2013-2017 ARM Limited. All rights reserved. (Driver_Common.h)
+  Copyright (c) 2023-2025 ARM Limited. All rights reserved. (Driver_GPIO.h)
+  Copyright (c) 2013-2020 ARM Limited. All rights reserved. (Driver_I2C.h, Driver_SPI.h)
+  Derived compact API declarations under Apache-2.0; see compat/cmsis-driver/NOTICE.md.
+
+STM32 source-compatibility adapters are independent implementations.
+See compat/stm32-hal/NOTICE.md. Vendor trademarks belong to their owners.

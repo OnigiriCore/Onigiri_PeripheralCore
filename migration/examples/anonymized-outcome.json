@@ -1,0 +1,22 @@
+{
+  "source_vendor": "STM32",
+  "source_family": "G4",
+  "api_profile": [
+    "GPIO",
+    "SPI_DMA",
+    "ADC",
+    "TIM_PWM"
+  ],
+  "target": "ak",
+  "assessment_classification": "NEEDS_DMA_BACKEND",
+  "estimated_effort_band": "M",
+  "actual_effort_band": "M",
+  "static_result": "PASS",
+  "hil_result": "NOT_RUN",
+  "failure_reason_codes": [
+    "PROVEN_DMA_EXECUTOR_REQUIRED"
+  ],
+  "notes_tags": [
+    "pilot"
+  ]
+}

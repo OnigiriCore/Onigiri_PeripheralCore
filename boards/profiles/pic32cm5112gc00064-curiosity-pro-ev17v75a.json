@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "profile_id": "pic32cm5112gc00064-curiosity-pro-ev17v75a",
+  "target_device": "PIC32CM5112GC00064",
+  "qualification": "official_family_surrogate",
+  "profile_status": "PINMAP_PARTIAL",
+  "board": {
+    "vendor": "Microchip Technology",
+    "name": "PIC32CM GC Curiosity Pro Development Kit",
+    "part_numbers": ["EV17V75A"],
+    "mounted_device": "PIC32CM5112GC00100"
+  },
+  "hil": {
+    "exact_device_eligible": false,
+    "gate": "EXACT_HIL_BLOCKED",
+    "blocked_reasons": [
+      "board mounts a 100-pin GC/SG device, not the exact 64-pin target",
+      "PC00 route and package availability must be checked independently",
+      "surrogate execution cannot close the exact-device HIL gate"
+    ]
+  },
+  "debugger": {
+    "on_board": true,
+    "kind": "PICkit On-Board 4",
+    "interfaces": ["program/debug", "VCOM", "DGI", "Arduino", "mikroBUS", "extension headers"]
+  },
+  "power": {
+    "source": "board supply per user guide",
+    "target_voltage_v": {"notes": "record target VDD before probing"},
+    "notes": ["CAN/USB and board peripherals may reserve expansion pins"]
+  },
+  "signals": {
+    "pwm": [
+      {
+        "instance": 0,
+        "channel": 0,
+        "peripheral": "TCC0/WO[0]",
+        "mcu_pin": "PC00 on exact 64-pin device",
+        "board_locator": "surrogate expansion header; route confirmation required",
+        "probe_state": "planned"
+      }
+    ]
+  },
+  "authority": [
+    {
+      "kind": "official_product_page",
+      "title": "PIC32CM GC Curiosity Pro Development Kit",
+      "url": "https://www.microchip.com/en-us/development-tool/ev17v75a",
+      "retrieved": "2026-08-21"
+    }
+  ],
+  "surrogate_delta": {
+    "target_device": "PIC32CM5112GC00064",
+    "mounted_device": "PIC32CM5112GC00100",
+    "shared_claims": ["GC00 family", "512 KB Flash/128 KB SRAM"],
+    "required_proofs": [
+      "64-pin versus 100-pin pinmux comparison",
+      "TCC clock-ID comparison",
+      "errata comparison",
+      "board signal route"
+    ]
+  }
+}

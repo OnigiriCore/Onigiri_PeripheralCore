@@ -1,0 +1,2 @@
+# Keep byte-level source and generated-report checks reproducible on Windows.
+* text=auto eol=lf

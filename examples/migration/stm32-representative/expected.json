@@ -1,0 +1,6 @@
+{
+  "stm32f446ret6-blocking-control": "NEEDS_ADAPTATION",
+  "stm32g474ret6-motor-control": "NEEDS_ADAPTATION",
+  "stm32h753zit6-connected-gateway": "BLOCKED",
+  "stm32l476rgt6-interrupt-sensor": "NEEDS_ADAPTATION"
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.1",
+  "targets": {
+    "ak": {
+      "architecture": "dsPIC33A",
+      "board_authority": "SURROGATE_EXPLORATORY",
+      "device": "dsPIC33AK128MC105",
+      "evaluation_hardware": "EV74H48A + EV02G02A",
+      "native_landing": [
+        "native_mcu_hal",
+        "MCC/native selection by FAE"
+      ],
+      "proven_async_service": true,
+      "proven_dma_backend": false,
+      "proven_hal": [
+        "spi",
+        "i2c",
+        "adc",
+        "time"
+      ],
+      "pwm_complementary": false,
+      "pwm_dead_time": false,
+      "pwm_fault_input": false,
+      "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+      "strength_tags": [
+        "dsp",
+        "motor-control"
+      ],
+      "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+    },
+    "ck": {
+      "architecture": "dsPIC33C",
+      "board_authority": "EXACT_NOT_RUN",
+      "device": "dsPIC33CK256MP508",
+      "evaluation_hardware": "DM330030",
+      "native_landing": [
+        "native_mcu_hal",
+        "MCC/native selection by FAE"
+      ],
+      "proven_async_service": true,
+      "proven_dma_backend": false,
+      "proven_hal": [
+        "gpio",
+        "spi",
+        "i2c",
+        "adc",
+        "pwm",
+        "time"
+      ],
+      "pwm_complementary": false,
+      "pwm_dead_time": false,
+      "pwm_fault_input": false,
+      "pwm_profile": "SINGLE_HIGH_SIDE",
+      "strength_tags": [
+        "dsp",
+        "motor-control",
+        "high-speed-pwm"
+      ],
+      "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+    },
+    "gc": {
+      "architecture": "PIC32CM Cortex-M",
+      "board_authority": "SURROGATE_EXPLORATORY",
+      "device": "PIC32CM5112GC00064",
+      "evaluation_hardware": "EV17V75A",
+      "native_landing": [
+        "native_mcu_hal",
+        "Harmony/native selection by FAE"
+      ],
+      "proven_async_service": true,
+      "proven_dma_backend": false,
+      "proven_hal": [
+        "spi",
+        "i2c",
+        "adc",
+        "time"
+      ],
+      "pwm_complementary": false,
+      "pwm_dead_time": false,
+      "pwm_fault_input": false,
+      "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+      "strength_tags": [
+        "arm-native",
+        "32-bit",
+        "general-control"
+      ],
+      "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+    },
+    "jh": {
+      "architecture": "PIC32CM Cortex-M",
+      "board_authority": "SURROGATE_EXPLORATORY",
+      "device": "PIC32CM2532JH01048",
+      "evaluation_hardware": "EV29G58A",
+      "native_landing": [
+        "native_mcu_hal",
+        "Harmony/native selection by FAE"
+      ],
+      "proven_async_service": true,
+      "proven_dma_backend": false,
+      "proven_hal": [
+        "spi",
+        "i2c",
+        "adc",
+        "time"
+      ],
+      "pwm_complementary": false,
+      "pwm_dead_time": false,
+      "pwm_fault_input": false,
+      "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+      "strength_tags": [
+        "arm-native",
+        "32-bit",
+        "general-control"
+      ],
+      "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+    },
+    "mc": {
+      "architecture": "PIC32CM Cortex-M",
+      "board_authority": "EXACT_NOT_RUN",
+      "device": "PIC32CM1216MC00048",
+      "evaluation_hardware": "EV15N46A",
+      "native_landing": [
+        "native_mcu_hal",
+        "Harmony/native selection by FAE"
+      ],
+      "proven_async_service": true,
+      "proven_dma_backend": false,
+      "proven_hal": [
+        "gpio",
+        "spi",
+        "i2c",
+        "adc",
+        "pwm",
+        "time"
+      ],
+      "pwm_complementary": false,
+      "pwm_dead_time": false,
+      "pwm_fault_input": false,
+      "pwm_profile": "SINGLE_OUTPUT_TCC0_WO0",
+      "strength_tags": [
+        "arm-native",
+        "32-bit",
+        "general-control"
+      ],
+      "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+    },
+    "q35": {
+      "architecture": "PIC18 8-bit",
+      "board_authority": "EXACT_NOT_RUN",
+      "device": "PIC18F56Q35",
+      "evaluation_hardware": "EV55P36A",
+      "native_landing": [
+        "native_mcu_hal",
+        "MCC/native selection by FAE"
+      ],
+      "proven_async_service": true,
+      "proven_dma_backend": false,
+      "proven_hal": [
+        "gpio",
+        "spi",
+        "i2c",
+        "adc",
+        "time"
+      ],
+      "pwm_complementary": false,
+      "pwm_dead_time": false,
+      "pwm_fault_input": false,
+      "pwm_profile": "NONE",
+      "strength_tags": [
+        "simple-control",
+        "8-bit",
+        "small-application"
+      ],
+      "watchdog_policy": "BOOT_POLICY_ONLY_NO_STM32_RELOAD"
+    }
+  }
+}

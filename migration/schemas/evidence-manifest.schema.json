@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Migration Evidence Manifest",
+  "type": "object",
+  "required": [
+    "assessment_id",
+    "static_state",
+    "hil_state",
+    "performance_equivalence",
+    "files"
+  ],
+  "properties": {
+    "hil_state": {
+      "enum": [
+        "NOT_RUN",
+        "PARTIAL",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "size",
+          "sha256"
+        ]
+      }
+    }
+  }
+}

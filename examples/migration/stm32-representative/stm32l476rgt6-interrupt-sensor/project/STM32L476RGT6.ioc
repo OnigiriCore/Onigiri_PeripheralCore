@@ -1,0 +1,12 @@
+# Minimal CubeMX-style scanner fixture; not a complete generated project.
+Mcu.Family=STM32L4
+Mcu.Name=STM32L476RGT6
+Mcu.Package=LQFP64
+ProjectManager.ProjectName=STM32L476RGT6_Interrupt_Sensor
+SPI1.Mode=Full_Duplex_Master
+I2C1.I2C_Mode=I2C
+ADC1.Resolution=ADC_RESOLUTION_12B
+IWDG.Window=IWDG_WINDOW_DISABLE
+NVIC.SPI1_IRQn=true:5:0:true:false:true:true:true:true
+NVIC.I2C1_EV_IRQn=true:6:0:true:false:true:true:true:true
+NVIC.ADC1_2_IRQn=true:7:0:true:false:true:true:true:true

@@ -1,0 +1,437 @@
+{
+  "assessment_id": "07772700bd7ca2867d0f",
+  "boundaries": {
+    "board_hil": "NOT_RUN",
+    "functional_safety": "NOT_ASSESSED",
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pricing_availability": "NOT_ASSESSED",
+    "security": "NOT_ASSESSED"
+  },
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "migration": {
+    "api_uses": [
+      {
+        "api": "HAL_ADC_Init",
+        "category": "adc",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_ADC_Start_DMA",
+        "category": "dma",
+        "classification": "NEEDS_DMA_BACKEND",
+        "count": 1,
+        "description": "The call shape is recognized, but a real target DMA executor must be implemented and proven; polling is not accepted as DMA.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED"
+      },
+      {
+        "api": "HAL_ETH_Init",
+        "category": "out_of_scope_peripheral",
+        "classification": "BLOCKED",
+        "count": 1,
+        "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND"
+      },
+      {
+        "api": "HAL_ETH_Start",
+        "category": "out_of_scope_peripheral",
+        "classification": "BLOCKED",
+        "count": 1,
+        "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND"
+      },
+      {
+        "api": "HAL_I2C_Init",
+        "category": "i2c",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_I2C_Mem_Read_DMA",
+        "category": "dma",
+        "classification": "NEEDS_DMA_BACKEND",
+        "count": 1,
+        "description": "The call shape is recognized, but a real target DMA executor must be implemented and proven; polling is not accepted as DMA.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED"
+      },
+      {
+        "api": "HAL_Init",
+        "category": "core_hal",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_QSPI_Command",
+        "category": "out_of_scope_peripheral",
+        "classification": "BLOCKED",
+        "count": 1,
+        "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND"
+      },
+      {
+        "api": "HAL_QSPI_Init",
+        "category": "out_of_scope_peripheral",
+        "classification": "BLOCKED",
+        "count": 1,
+        "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND"
+      },
+      {
+        "api": "HAL_SAI_Init",
+        "category": "out_of_scope_peripheral",
+        "classification": "BLOCKED",
+        "count": 1,
+        "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND"
+      },
+      {
+        "api": "HAL_SAI_Transmit_DMA",
+        "category": "out_of_scope_peripheral",
+        "classification": "BLOCKED",
+        "count": 1,
+        "description": "The current Migration Accelerator has no portable backend for this peripheral family.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND"
+      },
+      {
+        "api": "HAL_SPI_Init",
+        "category": "spi",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_SPI_TransmitReceive_DMA",
+        "category": "dma",
+        "classification": "NEEDS_DMA_BACKEND",
+        "count": 1,
+        "description": "The call shape is recognized, but a real target DMA executor must be implemented and proven; polling is not accepted as DMA.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED"
+      }
+    ],
+    "classification_counts": {
+      "AUTO": 4,
+      "AUTO_WITH_SERVICE": 0,
+      "BLOCKED": 6,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NEEDS_ADAPTATION": 0,
+      "NEEDS_DMA_BACKEND": 3
+    },
+    "coverage": {
+      "analysis_scope": "Lexical API/integration scan within declared extensions and exclusions; not preprocessor or argument-semantic proof",
+      "directories_skipped": 0,
+      "evidence_gaps": [],
+      "files_skipped": 0,
+      "max_file_bytes": 2000000,
+      "recognized_fraction": 1.0,
+      "scan_complete": true,
+      "skipped_items": [],
+      "total_api_calls": 13,
+      "unknown_api_calls": 0
+    },
+    "effort": {
+      "assumptions": [
+        "The estimate covers software migration and static proof, not performance equivalence.",
+        "Board bring-up, electrical validation, and physical HIL are separate FAE activities.",
+        "Calendar-day estimates require calibrated anonymized project history and are not inferred here."
+      ],
+      "band": "XL",
+      "confidence": "HIGH",
+      "drivers": [
+        "CubeMX configuration is available and can improve confidence",
+        "CubeMX DMA mappings require target-specific executor work",
+        "IRQ configuration requires callback/latency validation",
+        "At least one peripheral/API is outside current accelerator scope"
+      ],
+      "points": 93.5
+    },
+    "overall_classification": "BLOCKED",
+    "peripheral_usage": {
+      "adc": 1,
+      "core_hal": 1,
+      "dma": 3,
+      "i2c": 1,
+      "out_of_scope_peripheral": 6,
+      "spi": 1
+    },
+    "requirements": {
+      "adaptation_peripherals": [],
+      "has_blocked_scope": true,
+      "has_insufficient_evidence": false,
+      "prefer_arm_native": true,
+      "required_peripherals": [
+        "adc",
+        "i2c",
+        "spi"
+      ],
+      "requires_async_service": false,
+      "requires_complementary_pwm": false,
+      "requires_dsp": false,
+      "requires_exact_evaluation_board": true,
+      "requires_high_speed_pwm": false,
+      "requires_proven_dma_backend": true,
+      "requires_target_adaptation": false,
+      "requires_watchdog_policy_adaptation": false
+    },
+    "risks": [
+      {
+        "classification": "BLOCKED",
+        "id": "blocked",
+        "observed_calls": 6,
+        "recommended_action": "Confirm scope extension or redesign before starting a PoC.",
+        "severity": "critical",
+        "summary": "Blocked by the current accelerator scope"
+      },
+      {
+        "classification": "NEEDS_DMA_BACKEND",
+        "id": "needs_dma_backend",
+        "observed_calls": 3,
+        "recommended_action": "Select a target and prove a real DMA executor; do not emulate DMA with polling.",
+        "severity": "high",
+        "summary": "Requires a proven target DMA backend"
+      },
+      {
+        "classification": "HIL_AUTHORITY",
+        "id": "surrogate-board",
+        "observed_calls": 0,
+        "recommended_action": "Treat board results as exploratory until exact-device HIL is available.",
+        "severity": "medium",
+        "summary": "Top-ranked target currently uses surrogate evaluation hardware"
+      }
+    ],
+    "target_rankings": [
+      {
+        "architecture": "dsPIC33A",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "dsPIC33AK128MC105",
+        "evaluation_hardware": "EV74H48A + EV02G02A",
+        "gaps": [
+          "Detected unsupported API scope must be resolved",
+          "No proven Migration Accelerator DMA executor for this target",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "No positive project-level target recommendation is authorized"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "ak",
+        "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+      },
+      {
+        "architecture": "dsPIC33C",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "dsPIC33CK256MP508",
+        "evaluation_hardware": "DM330030",
+        "gaps": [
+          "Detected unsupported API scope must be resolved",
+          "No proven Migration Accelerator DMA executor for this target"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "SINGLE_HIGH_SIDE",
+        "reasons": [
+          "No positive project-level target recommendation is authorized"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "ck",
+        "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "PIC32CM5112GC00064",
+        "evaluation_hardware": "EV17V75A",
+        "gaps": [
+          "Detected unsupported API scope must be resolved",
+          "No proven Migration Accelerator DMA executor for this target",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "No positive project-level target recommendation is authorized"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "gc",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "PIC32CM2532JH01048",
+        "evaluation_hardware": "EV29G58A",
+        "gaps": [
+          "Detected unsupported API scope must be resolved",
+          "No proven Migration Accelerator DMA executor for this target",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "No positive project-level target recommendation is authorized"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "jh",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "PIC32CM1216MC00048",
+        "evaluation_hardware": "EV15N46A",
+        "gaps": [
+          "Detected unsupported API scope must be resolved",
+          "No proven Migration Accelerator DMA executor for this target"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "SINGLE_OUTPUT_TCC0_WO0",
+        "reasons": [
+          "No positive project-level target recommendation is authorized"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "mc",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "PIC18 8-bit",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "PIC18F56Q35",
+        "evaluation_hardware": "EV55P36A",
+        "gaps": [
+          "Detected unsupported API scope must be resolved",
+          "No proven Migration Accelerator DMA executor for this target"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE",
+        "reasons": [
+          "No positive project-level target recommendation is authorized"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "q35",
+        "watchdog_policy": "BOOT_POLICY_ONLY_NO_STM32_RELOAD"
+      }
+    ]
+  },
+  "next_actions": [
+    "Review the top target shortlist with an FAE.",
+    "Generate a bounded PoC plan from this assessment.",
+    "Run exact vendor compile/link and then board HIL; do not infer performance equivalence from source compatibility."
+  ],
+  "privacy": {
+    "customer_safe_by_default": true,
+    "source_content_embedded": false,
+    "source_paths_included": false,
+    "source_uploaded": false
+  },
+  "project": {
+    "bytes_scanned": 2392,
+    "cubemx": {
+      "count": 1,
+      "dma_entries": 3,
+      "instances": [
+        "ADC1",
+        "I2C1",
+        "SAI1",
+        "SPI2"
+      ],
+      "irq_entries": 2,
+      "metadata": {
+        "Mcu.Family": "STM32H7",
+        "Mcu.Name": "STM32H753ZIT6",
+        "Mcu.Package": "LQFP144"
+      }
+    },
+    "files_scanned": 3,
+    "fingerprint": "87cf12bfda95808664c1ec8f407ae5292e1e677d6a986f3117228cad15ce0237",
+    "frameworks": {},
+    "name": "Project 87cf12bfda95",
+    "source_vendor": "STM32_HAL"
+  },
+  "schema_version": "1.2",
+  "tool": {
+    "authority": {
+      "api_rules_sha256": "0eb2ae8d1e3a124769170e3031364ee93cab1bcf0d69b18cde0485353fbcc2ca",
+      "source": "TOOL_DISTRIBUTION",
+      "target_profiles_sha256": "f102d6f9bddbc052d535d9c195597da68608ab804c4808d0ae7531196e681f46"
+    },
+    "name": "Onigiri PeripheralCore Migration Accelerator",
+    "network_used": false,
+    "version": "0.1.0"
+  }
+}

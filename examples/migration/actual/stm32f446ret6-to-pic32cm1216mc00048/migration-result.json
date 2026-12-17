@@ -1,0 +1,11 @@
+{
+  "source_device": "STM32F446RET6",
+  "target_device": "PIC32CM1216MC00048",
+  "accelerator_previous_fixture_prediction": "AUTO",
+  "actual_full_project_prediction_before_fix": "NEEDS_ADAPTATION",
+  "actual_static_port": "EXPECTED_VENDOR_BUILD",
+  "preserved": ["HAL_GPIO", "HAL_SPI blocking", "HAL_I2C memory read", "HAL_ADC blocking", "HAL_TIM_PWM"],
+  "adapted": ["clock/startup", "pin and instance binding", "ADC reference/channel", "watchdog policy"],
+  "unresolved": ["board HIL", "performance equivalence", "STM32 IWDG prescaler/reload semantics"],
+  "board_hil": "NOT_RUN"
+}

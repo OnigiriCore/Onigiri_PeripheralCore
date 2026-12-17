@@ -1,0 +1,23 @@
+{
+  "board_hil": "NOT_RUN",
+  "classification": "NEEDS_ADAPTATION",
+  "classification_counts": {
+    "AUTO": 16,
+    "AUTO_WITH_SERVICE": 0,
+    "BLOCKED": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NEEDS_ADAPTATION": 2,
+    "NEEDS_DMA_BACKEND": 0
+  },
+  "effort_band": "S",
+  "fixture": "stm32f446ret6-blocking-control",
+  "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+  "recognized_fraction": 1.0,
+  "schema_version": 1,
+  "source_device": "STM32F446RET6",
+  "source_family": "STM32F4",
+  "top_target": "mc",
+  "top_target_device": "PIC32CM1216MC00048",
+  "top_target_static_fit_score": 92,
+  "top_target_status": "FIT_WITH_ADAPTATION"
+}

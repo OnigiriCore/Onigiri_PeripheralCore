@@ -1,0 +1,6 @@
+{
+  "prefer_arm_native": true,
+  "requires_dsp": true,
+  "requires_exact_evaluation_board": true,
+  "requires_high_speed_pwm": true
+}

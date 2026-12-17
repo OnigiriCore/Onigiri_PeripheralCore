@@ -1,0 +1,532 @@
+{
+  "assessment_id": "488c7ac084ec4b31818b",
+  "boundaries": {
+    "board_hil": "NOT_RUN",
+    "functional_safety": "NOT_ASSESSED",
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pricing_availability": "NOT_ASSESSED",
+    "security": "NOT_ASSESSED"
+  },
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "internal": {
+    "file_inventory": [
+      {
+        "path": "STM32F446RET6.ioc",
+        "path_id": "807782ef1e21",
+        "sha256": "c55c509c958e627e54dd81b4cb6bbf9508b2f7651453cbcc761f5dce963305b1",
+        "size": 350
+      },
+      {
+        "path": "Core/Inc/main.h",
+        "path_id": "b1b03ac2ccdc",
+        "sha256": "225520bd517d2b07b58d69b1aeb07aef59173027a39da77258f6586582cd2ee1",
+        "size": 958
+      },
+      {
+        "path": "Core/Src/main.c",
+        "path_id": "70cb4fdb1aec",
+        "sha256": "bca27aa8d50c471bf0255ed8ed4d66860f26f19bf51bbae0ceba264ec72a832a",
+        "size": 1025
+      }
+    ]
+  },
+  "migration": {
+    "api_uses": [
+      {
+        "api": "HAL_ADC_GetValue",
+        "category": "adc",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_ADC_Init",
+        "category": "adc",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_ADC_PollForConversion",
+        "category": "adc",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_ADC_Start",
+        "category": "adc",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_Delay",
+        "category": "core_hal",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_GPIO_Init",
+        "category": "gpio",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_GPIO_WritePin",
+        "category": "gpio",
+        "classification": "AUTO",
+        "count": 3,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_I2C_Init",
+        "category": "i2c",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_I2C_Mem_Read",
+        "category": "i2c",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_IWDG_Init",
+        "category": "wdt",
+        "classification": "NEEDS_ADAPTATION",
+        "count": 1,
+        "description": "STM32 prescaler/reload and enable policy are not portable; target watchdog configuration and reset evidence require explicit adaptation.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "WATCHDOG_POLICY_NOT_PORTABLE"
+      },
+      {
+        "api": "HAL_IWDG_Refresh",
+        "category": "wdt",
+        "classification": "NEEDS_ADAPTATION",
+        "count": 1,
+        "description": "STM32 prescaler/reload and enable policy are not portable; target watchdog configuration and reset evidence require explicit adaptation.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "WATCHDOG_POLICY_NOT_PORTABLE"
+      },
+      {
+        "api": "HAL_Init",
+        "category": "core_hal",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_SPI_Init",
+        "category": "spi",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_SPI_TransmitReceive",
+        "category": "spi",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_TIM_PWM_Init",
+        "category": "pwm",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_TIM_PWM_Start",
+        "category": "pwm",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      }
+    ],
+    "classification_counts": {
+      "AUTO": 16,
+      "AUTO_WITH_SERVICE": 0,
+      "BLOCKED": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NEEDS_ADAPTATION": 2,
+      "NEEDS_DMA_BACKEND": 0
+    },
+    "coverage": {
+      "analysis_scope": "Lexical API/integration scan within declared extensions and exclusions; not preprocessor or argument-semantic proof",
+      "directories_skipped": 0,
+      "evidence_gaps": [],
+      "files_skipped": 0,
+      "max_file_bytes": 2000000,
+      "recognized_fraction": 1.0,
+      "scan_complete": true,
+      "skipped_items": [],
+      "total_api_calls": 18,
+      "unknown_api_calls": 0
+    },
+    "effort": {
+      "assumptions": [
+        "The estimate covers software migration and static proof, not performance equivalence.",
+        "Board bring-up, electrical validation, and physical HIL are separate FAE activities.",
+        "Calendar-day estimates require calibrated anonymized project history and are not inferred here."
+      ],
+      "band": "S",
+      "confidence": "HIGH",
+      "drivers": [
+        "CubeMX configuration is available and can improve confidence"
+      ],
+      "points": 6.0
+    },
+    "overall_classification": "NEEDS_ADAPTATION",
+    "peripheral_usage": {
+      "adc": 4,
+      "core_hal": 2,
+      "gpio": 4,
+      "i2c": 2,
+      "pwm": 2,
+      "spi": 2,
+      "wdt": 2
+    },
+    "requirements": {
+      "adaptation_peripherals": [
+        "wdt"
+      ],
+      "has_blocked_scope": false,
+      "has_insufficient_evidence": false,
+      "prefer_arm_native": true,
+      "required_peripherals": [
+        "adc",
+        "gpio",
+        "i2c",
+        "pwm",
+        "spi"
+      ],
+      "requires_async_service": false,
+      "requires_complementary_pwm": false,
+      "requires_dsp": false,
+      "requires_exact_evaluation_board": true,
+      "requires_high_speed_pwm": false,
+      "requires_proven_dma_backend": false,
+      "requires_target_adaptation": true,
+      "requires_watchdog_policy_adaptation": true
+    },
+    "risks": [
+      {
+        "classification": "NEEDS_ADAPTATION",
+        "id": "needs_adaptation",
+        "observed_calls": 2,
+        "recommended_action": "Assign an FAE/software owner to close semantic differences.",
+        "severity": "medium",
+        "summary": "Requires target adaptation"
+      }
+    ],
+    "target_rankings": [
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "PIC32CM1216MC00048",
+        "evaluation_hardware": "EV15N46A",
+        "gaps": [
+          "Target adaptation remains for: wdt",
+          "STM32 watchdog prescaler/reload and enable policy require target-specific authority"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "SINGLE_OUTPUT_TCC0_WO0",
+        "reasons": [
+          "Architecture is familiar to ARM application teams",
+          "Exact-device evaluation hardware is selected for later HIL"
+        ],
+        "static_fit_score": 92,
+        "status": "FIT_WITH_ADAPTATION",
+        "target": "mc",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "dsPIC33C",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "dsPIC33CK256MP508",
+        "evaluation_hardware": "DM330030",
+        "gaps": [
+          "Target adaptation remains for: wdt",
+          "STM32 watchdog prescaler/reload and enable policy require target-specific authority"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "SINGLE_HIGH_SIDE",
+        "reasons": [
+          "Exact-device evaluation hardware is selected for later HIL"
+        ],
+        "static_fit_score": 87,
+        "status": "FIT_WITH_ADAPTATION",
+        "target": "ck",
+        "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+      },
+      {
+        "architecture": "PIC18 8-bit",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "PIC18F56Q35",
+        "evaluation_hardware": "EV55P36A",
+        "gaps": [
+          "Missing proven HAL backends: pwm",
+          "Target adaptation remains for: wdt",
+          "STM32 watchdog prescaler/reload and enable policy require target-specific authority"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE",
+        "reasons": [
+          "Exact-device evaluation hardware is selected for later HIL"
+        ],
+        "static_fit_score": 37,
+        "status": "BLOCKED_STATIC",
+        "target": "q35",
+        "watchdog_policy": "BOOT_POLICY_ONLY_NO_STM32_RELOAD"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "PIC32CM5112GC00064",
+        "evaluation_hardware": "EV17V75A",
+        "gaps": [
+          "Missing proven HAL backends: gpio, pwm",
+          "Target adaptation remains for: wdt",
+          "STM32 watchdog prescaler/reload and enable policy require target-specific authority",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "Architecture is familiar to ARM application teams"
+        ],
+        "static_fit_score": 10,
+        "status": "BLOCKED_STATIC",
+        "target": "gc",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "PIC32CM2532JH01048",
+        "evaluation_hardware": "EV29G58A",
+        "gaps": [
+          "Missing proven HAL backends: gpio, pwm",
+          "Target adaptation remains for: wdt",
+          "STM32 watchdog prescaler/reload and enable policy require target-specific authority",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "Architecture is familiar to ARM application teams"
+        ],
+        "static_fit_score": 10,
+        "status": "BLOCKED_STATIC",
+        "target": "jh",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "dsPIC33A",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "dsPIC33AK128MC105",
+        "evaluation_hardware": "EV74H48A + EV02G02A",
+        "gaps": [
+          "Missing proven HAL backends: gpio, pwm",
+          "Target adaptation remains for: wdt",
+          "STM32 watchdog prescaler/reload and enable policy require target-specific authority",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "All currently proven core HAL requirements are present"
+        ],
+        "static_fit_score": 5,
+        "status": "BLOCKED_STATIC",
+        "target": "ak",
+        "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+      }
+    ]
+  },
+  "next_actions": [
+    "Review the top target shortlist with an FAE.",
+    "Generate a bounded PoC plan from this assessment.",
+    "Run exact vendor compile/link and then board HIL; do not infer performance equivalence from source compatibility."
+  ],
+  "privacy": {
+    "customer_safe_by_default": false,
+    "source_content_embedded": false,
+    "source_paths_included": true,
+    "source_uploaded": false
+  },
+  "project": {
+    "bytes_scanned": 2333,
+    "cubemx": {
+      "count": 1,
+      "dma_entries": 0,
+      "instances": [
+        "ADC1",
+        "I2C1",
+        "SPI1",
+        "TIM3"
+      ],
+      "irq_entries": 0,
+      "metadata": {
+        "Mcu.Family": "STM32F4",
+        "Mcu.Name": "STM32F446RET6",
+        "Mcu.Package": "LQFP64",
+        "ProjectManager.ProjectName": "STM32F446RET6_Blocking_Control"
+      }
+    },
+    "files_scanned": 3,
+    "fingerprint": "25d45bfb5c6d99f66c9f7b15990e53b6f08dd622fd33fa48d83eb7054405a129",
+    "frameworks": {},
+    "name": "STM32F446RET6_Blocking_Control",
+    "source_vendor": "STM32_HAL"
+  },
+  "schema_version": "1.2",
+  "tool": {
+    "authority": {
+      "api_rules_sha256": "0eb2ae8d1e3a124769170e3031364ee93cab1bcf0d69b18cde0485353fbcc2ca",
+      "source": "TOOL_DISTRIBUTION",
+      "target_profiles_sha256": "f102d6f9bddbc052d535d9c195597da68608ab804c4808d0ae7531196e681f46"
+    },
+    "name": "Onigiri PeripheralCore Migration Accelerator",
+    "network_used": false,
+    "version": "0.1.0"
+  }
+}

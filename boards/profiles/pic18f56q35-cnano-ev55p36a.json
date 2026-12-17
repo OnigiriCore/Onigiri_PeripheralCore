@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "profile_id": "pic18f56q35-cnano-ev55p36a",
+  "target_device": "PIC18F56Q35",
+  "qualification": "exact_device",
+  "profile_status": "PINMAP_PARTIAL",
+  "board": {
+    "vendor": "Microchip Technology",
+    "name": "PIC18F56Q35 Curiosity Nano Evaluation Kit",
+    "part_numbers": [
+      "EV55P36A"
+    ],
+    "mounted_device": "PIC18F56Q35"
+  },
+  "hil": {
+    "exact_device_eligible": true,
+    "gate": "HIL_NOT_RUN",
+    "blocked_reasons": [
+      "Native SPI and I2C routing requires board and voltage checks before testing.",
+      "No native PWM binding is available. Physical timing is unmeasured."
+    ]
+  },
+  "debugger": {
+    "on_board": true,
+    "kind": "Curiosity Nano debugger",
+    "interfaces": [
+      "program/debug",
+      "USB CDC",
+      "DGI GPIO"
+    ]
+  },
+  "power": {
+    "source": "USB Type-C or external target supply",
+    "target_voltage_v": {
+      "min": 1.8,
+      "max": 5.1
+    },
+    "notes": [
+      "VDDIO2 domain must be recorded for each HIL run"
+    ]
+  },
+  "signals": {
+    "spi": [
+      {
+        "instance": 0,
+        "role": "master",
+        "sdi": "RC5",
+        "sdo": "RC2",
+        "sck": "RC6",
+        "cs": "RA5"
+      }
+    ],
+    "pwm": []
+  },
+  "authority": [
+    {
+      "kind": "official_product_page",
+      "title": "PIC18F56Q35 Curiosity Nano Evaluation Kit",
+      "url": "https://www.microchip.com/en-us/development-tool/ev55p36a",
+      "retrieved": "2026-08-24"
+    }
+  ],
+  "surrogate_delta": null
+}

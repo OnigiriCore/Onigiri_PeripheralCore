@@ -1,0 +1,7 @@
+ProjectManager.ProjectName=blocking_auto
+Mcu.Family=STM32F4
+Mcu.Name=STM32F407VGTx
+SPI1.Mode=Full_Duplex_Master
+I2C1.Mode=I2C
+ADC1.Channel-0#ChannelRegularConversion=ADC_CHANNEL_0
+TIM1.Channel-PWM Generation1 CH1=TIM_CHANNEL_1

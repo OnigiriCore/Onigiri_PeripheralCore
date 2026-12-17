@@ -1,0 +1,136 @@
+{
+  "actions": [
+    {
+      "api": "HAL_ADC_GetValue",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_ADC_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_ADC_PollForConversion",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_ADC_Start",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_Delay",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_GPIO_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_GPIO_WritePin",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_I2C_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_I2C_Mem_Read",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_IWDG_Init",
+      "classification": "NEEDS_ADAPTATION",
+      "reason_code": "WATCHDOG_POLICY_NOT_PORTABLE",
+      "recommendation": "CONVERT_TO_NATIVE_OR_APPROVED_MICROCHIP_STACK"
+    },
+    {
+      "api": "HAL_IWDG_Refresh",
+      "classification": "NEEDS_ADAPTATION",
+      "reason_code": "WATCHDOG_POLICY_NOT_PORTABLE",
+      "recommendation": "CONVERT_TO_NATIVE_OR_APPROVED_MICROCHIP_STACK"
+    },
+    {
+      "api": "HAL_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_SPI_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_SPI_TransmitReceive",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_TIM_PWM_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_TIM_PWM_Start",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    }
+  ],
+  "assessment_id": "488c7ac084ec4b31818b",
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "landing_options": [
+    "native_mcu_hal",
+    "Harmony/native selection by FAE"
+  ],
+  "policy": [
+    "Compatibility mode is a migration bridge, not a permanent requirement.",
+    "Nativeization must preserve tested semantics before removing compatibility calls.",
+    "MCC/Harmony/Zephyr landing selection requires product and FAE review."
+  ],
+  "schema_version": "1.2",
+  "target": {
+    "architecture": "PIC32CM Cortex-M",
+    "board_authority": "EXACT_NOT_RUN",
+    "device": "PIC32CM1216MC00048",
+    "evaluation_hardware": "EV15N46A",
+    "gaps": [
+      "Target adaptation remains for: wdt",
+      "STM32 watchdog prescaler/reload and enable policy require target-specific authority"
+    ],
+    "native_landing": [
+      "native_mcu_hal",
+      "Harmony/native selection by FAE"
+    ],
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pwm_profile": "SINGLE_OUTPUT_TCC0_WO0",
+    "reasons": [
+      "Architecture is familiar to ARM application teams",
+      "Exact-device evaluation hardware is selected for later HIL"
+    ],
+    "static_fit_score": 92,
+    "status": "FIT_WITH_ADAPTATION",
+    "target": "mc",
+    "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "selection_date": "2026-08-22",
+  "selection_policy": "One active representative from each supported STM32 F4/G4/H7/L4 source-profile family, with an official ST Nucleo board.",
+  "fixtures_are_original": true,
+  "fixtures_are_board_runnable": false,
+  "parts": [
+    {
+      "part": "STM32F446RET6",
+      "board": "NUCLEO-F446RE",
+      "segment": "mainstream/high-performance Cortex-M4",
+      "official_product": "https://www.st.com/en/microcontrollers-microprocessors/stm32f446re.html",
+      "official_board": "https://www.st.com/en/evaluation-tools/nucleo-f446re.html"
+    },
+    {
+      "part": "STM32G474RET6",
+      "board": "NUCLEO-G474RE",
+      "segment": "motor-control and mixed-signal Cortex-M4",
+      "official_product": "https://www.st.com/en/microcontrollers-microprocessors/stm32g474re.html",
+      "official_board": "https://www.st.com/en/evaluation-tools/nucleo-g474re.html"
+    },
+    {
+      "part": "STM32H753ZIT6",
+      "board": "NUCLEO-H753ZI",
+      "segment": "high-performance connected Cortex-M7",
+      "official_product": "https://www.st.com/en/microcontrollers-microprocessors/stm32h753zi.html",
+      "official_board": "https://www.st.com/en/evaluation-tools/nucleo-h753zi.html"
+    },
+    {
+      "part": "STM32L476RGT6",
+      "board": "NUCLEO-L476RG",
+      "segment": "ultra-low-power Cortex-M4",
+      "official_product": "https://www.st.com/en/microcontrollers-microprocessors/stm32l476rg.html",
+      "official_board": "https://www.st.com/en/evaluation-tools/nucleo-l476rg.html"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "actions": [
+    {
+      "api": "HAL_ADCEx_Calibration_Start",
+      "classification": "NEEDS_ADAPTATION",
+      "reason_code": "ADVANCED_SEMANTICS_NOT_IN_PORTABLE_PROFILE",
+      "recommendation": "CONVERT_TO_NATIVE_OR_APPROVED_MICROCHIP_STACK"
+    },
+    {
+      "api": "HAL_ADC_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_ADC_Start_DMA",
+      "classification": "NEEDS_DMA_BACKEND",
+      "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED",
+      "recommendation": "TARGET_SPECIFIC_DMA_OR_APPLICATION_REDESIGN"
+    },
+    {
+      "api": "HAL_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_SPI_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_TIMEx_PWMN_Start",
+      "classification": "NEEDS_ADAPTATION",
+      "reason_code": "ADVANCED_SEMANTICS_NOT_IN_PORTABLE_PROFILE",
+      "recommendation": "CONVERT_TO_NATIVE_OR_APPROVED_MICROCHIP_STACK"
+    },
+    {
+      "api": "HAL_TIM_PWM_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_TIM_PWM_Start",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    }
+  ],
+  "assessment_id": "035770ffdf5709fecfcd",
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "landing_options": [
+    "native_mcu_hal",
+    "MCC/native selection by FAE"
+  ],
+  "policy": [
+    "Compatibility mode is a migration bridge, not a permanent requirement.",
+    "Nativeization must preserve tested semantics before removing compatibility calls.",
+    "MCC/Harmony/Zephyr landing selection requires product and FAE review."
+  ],
+  "schema_version": "1.2",
+  "target": {
+    "architecture": "dsPIC33C",
+    "board_authority": "EXACT_NOT_RUN",
+    "device": "dsPIC33CK256MP508",
+    "evaluation_hardware": "DM330030",
+    "gaps": [
+      "Target adaptation remains for: advanced_hal",
+      "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+      "No proven Migration Accelerator DMA executor for this target"
+    ],
+    "native_landing": [
+      "native_mcu_hal",
+      "MCC/native selection by FAE"
+    ],
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pwm_profile": "SINGLE_HIGH_SIDE",
+    "reasons": [
+      "Target profile includes DSP-oriented strengths",
+      "Target profile includes high-speed PWM strengths",
+      "Exact-device evaluation hardware is selected for later HIL"
+    ],
+    "static_fit_score": 67,
+    "status": "FAE_DMA_VALIDATION_REQUIRED",
+    "target": "ck",
+    "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+  }
+}

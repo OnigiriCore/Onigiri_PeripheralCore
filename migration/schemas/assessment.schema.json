@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nekonoe41/Onigiri_PeripheralCore/blob/main/migration/schemas/assessment.schema.json",
+  "title": "Migration Assessment",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "assessment_id",
+    "tool",
+    "privacy",
+    "project",
+    "migration",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2"
+    },
+    "assessment_id": {
+      "type": "string",
+      "minLength": 12
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "source_uploaded",
+        "source_content_embedded",
+        "source_paths_included"
+      ],
+      "properties": {
+        "source_uploaded": {
+          "const": false
+        },
+        "source_content_embedded": {
+          "const": false
+        },
+        "source_paths_included": {
+          "type": "boolean"
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "required": [
+        "overall_classification",
+        "classification_counts",
+        "api_uses",
+        "target_rankings",
+        "effort",
+        "risks"
+      ]
+    },
+    "boundaries": {
+      "type": "object",
+      "required": [
+        "performance_equivalence",
+        "board_hil"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

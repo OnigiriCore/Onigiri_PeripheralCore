@@ -1,0 +1,118 @@
+{
+  "actions": [
+    {
+      "api": "HAL_ADC_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_ADC_Start_DMA",
+      "classification": "NEEDS_DMA_BACKEND",
+      "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED",
+      "recommendation": "TARGET_SPECIFIC_DMA_OR_APPLICATION_REDESIGN"
+    },
+    {
+      "api": "HAL_ETH_Init",
+      "classification": "BLOCKED",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "recommendation": "BLOCKED_SCOPE_EXTENSION_DECISION"
+    },
+    {
+      "api": "HAL_ETH_Start",
+      "classification": "BLOCKED",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "recommendation": "BLOCKED_SCOPE_EXTENSION_DECISION"
+    },
+    {
+      "api": "HAL_I2C_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_I2C_Mem_Read_DMA",
+      "classification": "NEEDS_DMA_BACKEND",
+      "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED",
+      "recommendation": "TARGET_SPECIFIC_DMA_OR_APPLICATION_REDESIGN"
+    },
+    {
+      "api": "HAL_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_QSPI_Command",
+      "classification": "BLOCKED",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "recommendation": "BLOCKED_SCOPE_EXTENSION_DECISION"
+    },
+    {
+      "api": "HAL_QSPI_Init",
+      "classification": "BLOCKED",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "recommendation": "BLOCKED_SCOPE_EXTENSION_DECISION"
+    },
+    {
+      "api": "HAL_SAI_Init",
+      "classification": "BLOCKED",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "recommendation": "BLOCKED_SCOPE_EXTENSION_DECISION"
+    },
+    {
+      "api": "HAL_SAI_Transmit_DMA",
+      "classification": "BLOCKED",
+      "reason_code": "NO_CURRENT_ACCELERATOR_BACKEND",
+      "recommendation": "BLOCKED_SCOPE_EXTENSION_DECISION"
+    },
+    {
+      "api": "HAL_SPI_Init",
+      "classification": "AUTO",
+      "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE",
+      "recommendation": "KEEP_COMPAT_INITIALLY_THEN_CONSIDER_NATIVE"
+    },
+    {
+      "api": "HAL_SPI_TransmitReceive_DMA",
+      "classification": "NEEDS_DMA_BACKEND",
+      "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED",
+      "recommendation": "TARGET_SPECIFIC_DMA_OR_APPLICATION_REDESIGN"
+    }
+  ],
+  "assessment_id": "07772700bd7ca2867d0f",
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "landing_options": [
+    "native_mcu_hal",
+    "MCC/native selection by FAE"
+  ],
+  "policy": [
+    "Compatibility mode is a migration bridge, not a permanent requirement.",
+    "Nativeization must preserve tested semantics before removing compatibility calls.",
+    "MCC/Harmony/Zephyr landing selection requires product and FAE review."
+  ],
+  "schema_version": "1.2",
+  "target": {
+    "architecture": "dsPIC33A",
+    "board_authority": "SURROGATE_EXPLORATORY",
+    "device": "dsPIC33AK128MC105",
+    "evaluation_hardware": "EV74H48A + EV02G02A",
+    "gaps": [
+      "Detected unsupported API scope must be resolved",
+      "No proven Migration Accelerator DMA executor for this target",
+      "Selected evaluation hardware is a family/package surrogate"
+    ],
+    "native_landing": [
+      "native_mcu_hal",
+      "MCC/native selection by FAE"
+    ],
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+    "reasons": [
+      "No positive project-level target recommendation is authorized"
+    ],
+    "static_fit_score": 0,
+    "status": "BLOCKED_STATIC",
+    "target": "ak",
+    "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+  }
+}

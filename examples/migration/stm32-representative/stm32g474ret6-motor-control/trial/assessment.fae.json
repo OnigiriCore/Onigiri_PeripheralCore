@@ -1,0 +1,443 @@
+{
+  "assessment_id": "035770ffdf5709fecfcd",
+  "boundaries": {
+    "board_hil": "NOT_RUN",
+    "functional_safety": "NOT_ASSESSED",
+    "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+    "pricing_availability": "NOT_ASSESSED",
+    "security": "NOT_ASSESSED"
+  },
+  "generated_utc": "2026-08-22T00:00:00Z",
+  "internal": {
+    "file_inventory": [
+      {
+        "path": "STM32G474RET6.ioc",
+        "path_id": "a68a7d5ababf",
+        "sha256": "6a2d307bd08f8274eada92533c59596dd310f232ec6d94ad4b8265808f1f09d4",
+        "size": 498
+      },
+      {
+        "path": "Core/Inc/main.h",
+        "path_id": "b1b03ac2ccdc",
+        "sha256": "225520bd517d2b07b58d69b1aeb07aef59173027a39da77258f6586582cd2ee1",
+        "size": 958
+      },
+      {
+        "path": "Core/Src/main.c",
+        "path_id": "70cb4fdb1aec",
+        "sha256": "c304f27ec9e6d9826241fdcd1b5b820ce0cdb9dcf144eb715bee5caac26cf850",
+        "size": 506
+      }
+    ]
+  },
+  "migration": {
+    "api_uses": [
+      {
+        "api": "HAL_ADCEx_Calibration_Start",
+        "category": "advanced_hal",
+        "classification": "NEEDS_ADAPTATION",
+        "count": 1,
+        "description": "The accelerator recognizes the API but does not guarantee equivalent target semantics.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "ADVANCED_SEMANTICS_NOT_IN_PORTABLE_PROFILE"
+      },
+      {
+        "api": "HAL_ADC_Init",
+        "category": "adc",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_ADC_Start_DMA",
+        "category": "dma",
+        "classification": "NEEDS_DMA_BACKEND",
+        "count": 1,
+        "description": "The call shape is recognized, but a real target DMA executor must be implemented and proven; polling is not accepted as DMA.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "PROVEN_DMA_EXECUTOR_REQUIRED"
+      },
+      {
+        "api": "HAL_Init",
+        "category": "core_hal",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_SPI_Init",
+        "category": "spi",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_TIMEx_PWMN_Start",
+        "category": "advanced_hal",
+        "classification": "NEEDS_ADAPTATION",
+        "count": 1,
+        "description": "The accelerator recognizes the API but does not guarantee equivalent target semantics.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "ADVANCED_SEMANTICS_NOT_IN_PORTABLE_PROFILE"
+      },
+      {
+        "api": "HAL_TIM_PWM_Init",
+        "category": "pwm",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      },
+      {
+        "api": "HAL_TIM_PWM_Start",
+        "category": "pwm",
+        "classification": "AUTO",
+        "count": 1,
+        "description": "Supported by the blocking STM32 source-migration profile.",
+        "evidence_path_ids": [
+          "70cb4fdb1aec"
+        ],
+        "evidence_paths": [
+          "Core/Src/main.c"
+        ],
+        "reason_code": "SUPPORTED_BLOCKING_SOURCE_PROFILE"
+      }
+    ],
+    "classification_counts": {
+      "AUTO": 5,
+      "AUTO_WITH_SERVICE": 0,
+      "BLOCKED": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "NEEDS_ADAPTATION": 2,
+      "NEEDS_DMA_BACKEND": 1
+    },
+    "coverage": {
+      "analysis_scope": "Lexical API/integration scan within declared extensions and exclusions; not preprocessor or argument-semantic proof",
+      "directories_skipped": 0,
+      "evidence_gaps": [],
+      "files_skipped": 0,
+      "max_file_bytes": 2000000,
+      "recognized_fraction": 1.0,
+      "scan_complete": true,
+      "skipped_items": [],
+      "total_api_calls": 8,
+      "unknown_api_calls": 0
+    },
+    "effort": {
+      "assumptions": [
+        "The estimate covers software migration and static proof, not performance equivalence.",
+        "Board bring-up, electrical validation, and physical HIL are separate FAE activities.",
+        "Calendar-day estimates require calibrated anonymized project history and are not inferred here."
+      ],
+      "band": "M",
+      "confidence": "HIGH",
+      "drivers": [
+        "CubeMX configuration is available and can improve confidence",
+        "CubeMX DMA mappings require target-specific executor work",
+        "IRQ configuration requires callback/latency validation"
+      ],
+      "points": 15.0
+    },
+    "overall_classification": "NEEDS_ADAPTATION",
+    "peripheral_usage": {
+      "adc": 1,
+      "advanced_hal": 2,
+      "core_hal": 1,
+      "dma": 1,
+      "pwm": 2,
+      "spi": 1
+    },
+    "requirements": {
+      "adaptation_peripherals": [
+        "advanced_hal"
+      ],
+      "has_blocked_scope": false,
+      "has_insufficient_evidence": false,
+      "prefer_arm_native": true,
+      "required_peripherals": [
+        "adc",
+        "pwm",
+        "spi"
+      ],
+      "requires_async_service": false,
+      "requires_complementary_pwm": true,
+      "requires_dsp": true,
+      "requires_exact_evaluation_board": true,
+      "requires_high_speed_pwm": true,
+      "requires_proven_dma_backend": true,
+      "requires_target_adaptation": true,
+      "requires_watchdog_policy_adaptation": false
+    },
+    "risks": [
+      {
+        "classification": "NEEDS_DMA_BACKEND",
+        "id": "needs_dma_backend",
+        "observed_calls": 1,
+        "recommended_action": "Select a target and prove a real DMA executor; do not emulate DMA with polling.",
+        "severity": "high",
+        "summary": "Requires a proven target DMA backend"
+      },
+      {
+        "classification": "NEEDS_ADAPTATION",
+        "id": "needs_adaptation",
+        "observed_calls": 2,
+        "recommended_action": "Assign an FAE/software owner to close semantic differences.",
+        "severity": "medium",
+        "summary": "Requires target adaptation"
+      }
+    ],
+    "target_rankings": [
+      {
+        "architecture": "dsPIC33C",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "dsPIC33CK256MP508",
+        "evaluation_hardware": "DM330030",
+        "gaps": [
+          "Target adaptation remains for: advanced_hal",
+          "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+          "No proven Migration Accelerator DMA executor for this target"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "SINGLE_HIGH_SIDE",
+        "reasons": [
+          "Target profile includes DSP-oriented strengths",
+          "Target profile includes high-speed PWM strengths",
+          "Exact-device evaluation hardware is selected for later HIL"
+        ],
+        "static_fit_score": 67,
+        "status": "FAE_DMA_VALIDATION_REQUIRED",
+        "target": "ck",
+        "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "PIC32CM1216MC00048",
+        "evaluation_hardware": "EV15N46A",
+        "gaps": [
+          "Target adaptation remains for: advanced_hal",
+          "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+          "No proven Migration Accelerator DMA executor for this target",
+          "DSP requirement needs FAE validation",
+          "High-speed PWM requirement needs target-specific review"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "SINGLE_OUTPUT_TCC0_WO0",
+        "reasons": [
+          "Architecture is familiar to ARM application teams",
+          "Exact-device evaluation hardware is selected for later HIL"
+        ],
+        "static_fit_score": 17,
+        "status": "FAE_DMA_VALIDATION_REQUIRED",
+        "target": "mc",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "dsPIC33A",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "dsPIC33AK128MC105",
+        "evaluation_hardware": "EV74H48A + EV02G02A",
+        "gaps": [
+          "Missing proven HAL backends: pwm",
+          "Target adaptation remains for: advanced_hal",
+          "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+          "No proven Migration Accelerator DMA executor for this target",
+          "High-speed PWM requirement needs target-specific review",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "Target profile includes DSP-oriented strengths"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "ak",
+        "watchdog_policy": "REFRESH_ONLY_WHEN_TARGET_ENABLED"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "PIC32CM5112GC00064",
+        "evaluation_hardware": "EV17V75A",
+        "gaps": [
+          "Missing proven HAL backends: pwm",
+          "Target adaptation remains for: advanced_hal",
+          "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+          "No proven Migration Accelerator DMA executor for this target",
+          "DSP requirement needs FAE validation",
+          "High-speed PWM requirement needs target-specific review",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "Architecture is familiar to ARM application teams"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "gc",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "PIC32CM Cortex-M",
+        "board_authority": "SURROGATE_EXPLORATORY",
+        "device": "PIC32CM2532JH01048",
+        "evaluation_hardware": "EV29G58A",
+        "gaps": [
+          "Missing proven HAL backends: pwm",
+          "Target adaptation remains for: advanced_hal",
+          "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+          "No proven Migration Accelerator DMA executor for this target",
+          "DSP requirement needs FAE validation",
+          "High-speed PWM requirement needs target-specific review",
+          "Selected evaluation hardware is a family/package surrogate"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "Harmony/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE_IN_CURRENT_AUTHORITY",
+        "reasons": [
+          "Architecture is familiar to ARM application teams"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "jh",
+        "watchdog_policy": "DISABLED_REFERENCE_IMAGE"
+      },
+      {
+        "architecture": "PIC18 8-bit",
+        "board_authority": "EXACT_NOT_RUN",
+        "device": "PIC18F56Q35",
+        "evaluation_hardware": "EV55P36A",
+        "gaps": [
+          "Missing proven HAL backends: pwm",
+          "Target adaptation remains for: advanced_hal",
+          "Complementary PWM/dead-time/fault semantics are not implemented by this profile",
+          "No proven Migration Accelerator DMA executor for this target",
+          "DSP requirement needs FAE validation",
+          "High-speed PWM requirement needs target-specific review"
+        ],
+        "native_landing": [
+          "native_mcu_hal",
+          "MCC/native selection by FAE"
+        ],
+        "performance_equivalence": "NOT_ASSESSED_REQUIRES_FAE",
+        "pwm_profile": "NONE",
+        "reasons": [
+          "Exact-device evaluation hardware is selected for later HIL"
+        ],
+        "static_fit_score": 0,
+        "status": "BLOCKED_STATIC",
+        "target": "q35",
+        "watchdog_policy": "BOOT_POLICY_ONLY_NO_STM32_RELOAD"
+      }
+    ]
+  },
+  "next_actions": [
+    "Review the top target shortlist with an FAE.",
+    "Generate a bounded PoC plan from this assessment.",
+    "Run exact vendor compile/link and then board HIL; do not infer performance equivalence from source compatibility."
+  ],
+  "privacy": {
+    "customer_safe_by_default": false,
+    "source_content_embedded": false,
+    "source_paths_included": true,
+    "source_uploaded": false
+  },
+  "project": {
+    "bytes_scanned": 1962,
+    "cubemx": {
+      "count": 1,
+      "dma_entries": 2,
+      "instances": [
+        "ADC1",
+        "SPI1",
+        "TIM1"
+      ],
+      "irq_entries": 2,
+      "metadata": {
+        "Mcu.Family": "STM32G4",
+        "Mcu.Name": "STM32G474RET6",
+        "Mcu.Package": "LQFP64",
+        "ProjectManager.ProjectName": "STM32G474RET6_Motor_Control"
+      }
+    },
+    "files_scanned": 3,
+    "fingerprint": "f35559fdb7aca67c404d5d044288e916466cb98d51c4e6f3ed9372957169f890",
+    "frameworks": {},
+    "name": "STM32G474RET6_Motor_Control",
+    "source_vendor": "STM32_HAL"
+  },
+  "schema_version": "1.2",
+  "tool": {
+    "authority": {
+      "api_rules_sha256": "0eb2ae8d1e3a124769170e3031364ee93cab1bcf0d69b18cde0485353fbcc2ca",
+      "source": "TOOL_DISTRIBUTION",
+      "target_profiles_sha256": "f102d6f9bddbc052d535d9c195597da68608ab804c4808d0ae7531196e681f46"
+    },
+    "name": "Onigiri PeripheralCore Migration Accelerator",
+    "network_used": false,
+    "version": "0.1.0"
+  }
+}

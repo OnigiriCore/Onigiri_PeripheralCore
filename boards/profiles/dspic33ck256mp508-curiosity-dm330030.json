@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "profile_id": "dspic33ck256mp508-curiosity-dm330030",
+  "target_device": "dsPIC33CK256MP508",
+  "qualification": "exact_device",
+  "profile_status": "PINMAP_VERIFIED_PREHIL",
+  "board": {
+    "vendor": "Microchip Technology",
+    "name": "dsPIC33CK Curiosity Development Board",
+    "part_numbers": [
+      "DM330030"
+    ],
+    "mounted_device": "dsPIC33CK256MP508"
+  },
+  "hil": {
+    "exact_device_eligible": true,
+    "gate": "HIL_NOT_RUN",
+    "blocked_reasons": [
+      "physical SPI/GPIO/PWM/ADC evaluation has not been run",
+      "electrical timing and polling WCET have not been measured"
+    ]
+  },
+  "debugger": {
+    "on_board": true,
+    "kind": "PICkit On-Board",
+    "interfaces": [
+      "program/debug",
+      "USB-UART"
+    ]
+  },
+  "power": {
+    "source": "USB Micro-B J7, J11 pins 2-3 (+5V_USB); target regulated 3.3 V",
+    "target_voltage_v": {
+      "nominal": 3.3
+    },
+    "notes": [
+      "Do not attach a 5 V logic analyzer input without checking threshold and protection"
+    ]
+  },
+  "signals": {
+    "pwm": [
+      {
+        "instance": 0,
+        "channel": 0,
+        "peripheral": "PWM Generator 1 High output",
+        "mcu_pin": "RB14 / RP46 / PWM1H; MCU package pin 1",
+        "board_locator": "Top-side J2 pin 2, through 75 ohm series resistor; DS50002859A table A-2 p18 and figure A-2 p21",
+        "probe_state": "planned"
+      }
+    ]
+  },
+  "authority": [
+    {
+      "kind": "official_product_page",
+      "title": "dsPIC33CK Curiosity Development Board",
+      "url": "https://www.microchip.com/en-us/development-tool/dm330030",
+      "retrieved": "2026-10-03"
+    },
+    {
+      "kind": "official_user_guide",
+      "title": "DS50002859A tables A-1/A-2 pp17-19 and schematic figures A-1..A-4 pp20-23, visually checked",
+      "url": "https://www.microchip.com/en-us/development-tool/dm330030",
+      "document_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/dsPIC33CK-Curiosity-Development-Board-Users-Guide-DS50002859A.pdf",
+      "retrieved": "2026-10-03"
+    }
+  ],
+  "surrogate_delta": null
+}

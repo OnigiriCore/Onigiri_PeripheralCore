@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "profile_id": "dspic33ak128mc105-curiosity-ev74h48a-ev02g02a",
+  "target_device": "dsPIC33AK128MC105",
+  "qualification": "official_family_surrogate",
+  "profile_status": "PINMAP_PARTIAL",
+  "board": {
+    "vendor": "Microchip Technology",
+    "name": "dsPIC33 Curiosity Platform plus dsPIC33AK128MC106 General Purpose DIM",
+    "part_numbers": ["EV74H48A", "EV02G02A"],
+    "mounted_device": "dsPIC33AK128MC106"
+  },
+  "hil": {
+    "exact_device_eligible": false,
+    "gate": "EXACT_HIL_BLOCKED",
+    "blocked_reasons": [
+      "evaluation DIM mounts MC106, not target MC105",
+      "package/pin and peripheral-output equivalence has not been proven",
+      "surrogate execution cannot close the exact-device HIL gate"
+    ]
+  },
+  "debugger": {
+    "on_board": true,
+    "kind": "Curiosity Platform debugger",
+    "interfaces": ["program/debug", "expansion headers"]
+  },
+  "power": {
+    "source": "Curiosity Platform supply",
+    "target_voltage_v": {"notes": "record measured DIM VDD before each run"},
+    "notes": ["Use the DIM information sheet and board design files as run attachments"]
+  },
+  "signals": {
+    "pwm": [
+      {
+        "instance": 0,
+        "channel": 0,
+        "peripheral": "PWM Generator 1 High output",
+        "mcu_pin": "MC106 PWM1H surrogate signal",
+        "board_locator": "DIM/platform expansion header; design-file confirmation required",
+        "probe_state": "planned"
+      }
+    ]
+  },
+  "authority": [
+    {
+      "kind": "official_product_page",
+      "title": "dsPIC33 Curiosity Platform Development Board",
+      "url": "https://www.microchip.com/en-us/development-tool/ev74h48a",
+      "retrieved": "2026-08-21"
+    },
+    {
+      "kind": "official_product_page",
+      "title": "dsPIC33AK128MC106 General Purpose DIM",
+      "url": "https://www.microchip.com/en-us/development-tool/ev02g02a",
+      "retrieved": "2026-08-21"
+    }
+  ],
+  "surrogate_delta": {
+    "target_device": "dsPIC33AK128MC105",
+    "mounted_device": "dsPIC33AK128MC106",
+    "required_proofs": [
+      "package pin comparison",
+      "PWM instance/register comparison",
+      "clock tree comparison",
+      "errata comparison"
+    ]
+  }
+}

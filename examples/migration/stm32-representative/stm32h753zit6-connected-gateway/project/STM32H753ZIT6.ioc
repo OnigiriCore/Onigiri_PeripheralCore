@@ -1,0 +1,15 @@
+# Minimal CubeMX-style scanner fixture; not a complete generated project.
+Mcu.Family=STM32H7
+Mcu.Name=STM32H753ZIT6
+Mcu.Package=LQFP144
+ProjectManager.ProjectName=STM32H753ZIT6_Connected_Gateway
+ETH.Mode=RMII
+SAI1.AudioMode=SAI_MODEMASTER_TX
+QUADSPI.Mode=Single
+SPI2.Mode=Full_Duplex_Master
+I2C1.I2C_Mode=I2C
+ADC1.Resolution=ADC_RESOLUTION_16B
+Dma.SPI2_RX.0.RequestParameters=SPI2_RX,DMA1_Stream0,PERIPH_TO_MEMORY,SPI2,LOW
+Dma.ADC1.0.RequestParameters=ADC1,DMA1_Stream1,PERIPH_TO_MEMORY,ADC1,LOW
+NVIC.ETH_IRQn=true:5:0:true:false:true:true:true:true
+NVIC.DMA1_Stream0_IRQn=true:6:0:true:false:true:true:true:true
