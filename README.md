@@ -8,6 +8,8 @@
 
 Use one API across six MCU targets. Keep the register bindings, clock setup and pin routing in each device directory. Try the behavior of the drivers and check the effort of porting an STM32 application on a development machine before connecting a board.
 
+[Try Pinbus](examples/pinbus/README.md) for lossless motion blocks, eight-channel ADC alignment and parallel UART reception using synthetic inputs.
+
 ## Try it locally
 
 From the repository root, use Python 3.10+ and a C11 compiler on your PATH. The host checks run offline with the Python standard library. On Windows, use `python` if needed.

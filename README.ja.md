@@ -6,6 +6,8 @@ PIC18、dsPIC33、PIC32CMの6型番で共通のC11 APIを使うためのライ�
 
 [English](README.md) · [対象デバイス](SUPPORT_MATRIX.md) · [移行ツールの日本語ガイド](docs/MIGRATION_ACCELERATOR.ja.md)
 
+[Pinbus 実験集](examples/pinbus/README.ja.md) では、位置指令の可逆圧縮、8入力ADCの位相補正、16並列UARTを基板なしで試せます。
+
 ## ボードなしで試す
 
 Python 3.10以降とC11コンパイラを用意し、リポジトリ直下で次のコマンドを実行します。Windowsでは環境に合わせて `python` に読み替えてください。

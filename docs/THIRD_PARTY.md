@@ -46,3 +46,9 @@ Preserve relevant attribution when modifying derived files and identify the
 changes. New third-party code requires a recorded origin and compatible license
 before it enters a published snapshot. Vendor names and trademarks belong to
 their owners; no endorsement is claimed.
+
+## Pinbus examples
+
+The [Pinbus sources and tests](../examples/pinbus/README.md) are original project examples under the existing Apache-2.0 license. NumPy, libngspice, Verilator, Yosys and the optional vendor tools are external dependencies. The examples include no vendor header or tool distribution.
+
+Background reading includes [fixed prediction in RFC 9639](https://www.rfc-editor.org/rfc/rfc9639.html), [TI phase compensation](https://www.ti.com/tool/TIPD167) and [multi-UART reception](https://github.com/xmos/lib_uart). These references do not establish hardware performance for the examples.
