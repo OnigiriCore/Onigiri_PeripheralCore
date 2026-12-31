@@ -41,3 +41,41 @@ Pass the unshifted 7-bit address to the native I²C API. The STM32 adapter handl
 Development preview. Physical board validation is **HIL_NOT_RUN**. Each target exposes a different subset. See [support](SUPPORT_MATRIX.md), [local verification](docs/DEVELOPMENT.md) and the [board test plan](docs/migration/ARM_MIGRATION_HIL_PLAN.md) before using a target.
 
 [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · [Notices](NOTICE) · [Third-party sources](docs/THIRD_PARTY.md)
+
+## dsPIC33AK performance counters
+
+Include `mcu_hal/ak_pmu.h` and the exact target's `ak_pmu_device.h`.
+See [a one-window example](tests/pmu/probe.c). The default eight events
+use selector words 0x060d0201 and 0x0c040a07. Each reading is a 64-bit
+unsigned delta between stopped snapshots, including instrumentation
+and any interrupts. Measure an otherwise identical empty window and retain
+the raw counts. Prevent the compiler from deleting the measured work.
+Stalls may overlap. Do not sum them as a partition of elapsed cycles.
+
+Reserve the PMU exclusively, including against debugger and interrupt users.
+Begin replaces both selectors. End leaves counting off and selectors set.
+Use the same zero-initialized session and valid output storage. Discard
+samples on errors. Check event support against the exact device data sheet
+(dsPIC33AK512MPS512 family, DS70005591, Performance Monitor Unit).
+This adds PMU-only bindings, with no board startup or pin configuration.
+
+Host register test (GCC or Clang, from the repository root):
+
+```sh
+mkdir -p build
+cc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/pmu/test_ak_pmu.c -o build/pmu
+./build/pmu
+```
+
+Separate compile probes require XC-DSC and the matching MP DFP.
+Set DFP to the pack's xc-dsc support directory.
+
+```sh
+mkdir -p build
+for part in 506 512; do
+  xc-dsc-gcc -mcpu=33AK512MPS$part -mdfp="$DFP" -std=gnu11 -Wall -Werror \
+    -Iinclude -Itargets/dspic33ak512mps$part -c tests/pmu/probe.c -o build/pmu$part.o || exit 1
+done
+```
+
+Host tests do not verify register definitions, device timing or hardware counts.
