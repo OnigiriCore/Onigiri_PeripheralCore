@@ -14,6 +14,16 @@ int main(void)
         r.low[i] = lo+i;
         r.high[i] = hi+i;
     }
+    r.low[6] = r.low[7];
+    assert(mcu_hal_ak_pmu_begin(&s, &r, events) == MCU_HAL_EINVAL);
+    r.low[6] = lo+6;
+    r.select[0] = r.control;
+    assert(mcu_hal_ak_pmu_begin(&s, &r, events) == MCU_HAL_EINVAL);
+    assert(con == 0);
+    r.select[0] = sel;
+    assert(!mcu_hal_ak_pmu_begin(&s, &r, events));
+    assert(mcu_hal_ak_pmu_end(&s, 0) == MCU_HAL_EINVAL);
+    assert(!con && !s.regs);
     con = 0x8000;
     assert(mcu_hal_ak_pmu_begin(&s, &r, events) == MCU_HAL_EBUSY);
     con = 0;

@@ -55,7 +55,10 @@ Stalls may overlap. Do not sum them as a partition of elapsed cycles.
 Reserve the PMU exclusively, including against debugger and interrupt users.
 Begin replaces both selectors. End leaves counting off and selectors set.
 Use the same zero-initialized session and valid output storage. Discard
-samples on errors. Check event support against the exact device data sheet
+samples on errors. Ending a live session with a null output stops counting
+and returns EINVAL. The register addresses must all be distinct. Keep
+each window below counter saturation. Mock modulo arithmetic does not
+establish wrap behavior on silicon. Check event support against the exact device data sheet
 (dsPIC33AK512MPS512 family, DS70005591, Performance Monitor Unit).
 This adds PMU-only bindings, with no board startup or pin configuration.
 
