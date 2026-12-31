@@ -4,12 +4,6 @@
 #include "mcu_hal/adc.h"
 #include "mcu_hal/time.h"
 
-static mcu_hal_status_t p32_target_adc_open(
-    const mcu_hal_adc_config_t *cfg);
-static mcu_hal_status_t p32_target_adc_read(
-    uint16_t *raw, mcu_hal_tick_t timeout_ticks);
-static void p32_target_adc_close(void);
-
 #define P32_SPI_REGS SERCOM0_REGS
 #define P32_I2C_REGS SERCOM1_REGS
 #define P32_SERCOM_CLOCK_HZ PIC32CM_JH_SERCOM_CLOCK_HZ

@@ -8,15 +8,24 @@ static bool s_platform_ready;
 
 static bool ck_pps_matches(void)
 {
-    return RPINR20bits.SCK1R == CK_SPI1_SCK_RP &&
-           RPINR20bits.SDI1R == CK_SPI1_SDI_RP &&
-           RPOR20bits.RP72R == CK_SPI1_SCK_FUNCTION &&
-           RPOR19bits.RP70R == CK_SPI1_SDO_FUNCTION;
+    if (RPINR20bits.SCK1R != CK_SPI1_SCK_RP) {
+        return false;
+    }
+    if (RPINR20bits.SDI1R != CK_SPI1_SDI_RP) {
+        return false;
+    }
+    if (RPOR20bits.RP72R != CK_SPI1_SCK_FUNCTION) {
+        return false;
+    }
+    return RPOR19bits.RP70R == CK_SPI1_SDO_FUNCTION;
 }
 
 bool ck_hal_platform_is_ready(void)
 {
-    return s_platform_ready && ck_pps_matches();
+    if (!s_platform_ready) {
+        return false;
+    }
+    return ck_pps_matches();
 }
 
 mcu_hal_status_t ck_hal_platform_initialize(void)

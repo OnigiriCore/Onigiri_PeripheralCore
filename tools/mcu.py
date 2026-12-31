@@ -592,7 +592,7 @@ def build_dsc_target(
         *compat_include_args(),
         *sources, "-o", elf,
     ])
-    run([bin2hex, elf])
+    run([bin2hex, f"-mdfp={pack_dir}", elf])
     require_artifacts((elf, hex_file))
     return write_build_evidence(
         out,
@@ -807,7 +807,7 @@ def build_ck_actual_migration() -> pathlib.Path:
         *compat_include_args(),
         *sources, "-o", elf,
     ])
-    run([bin2hex, elf])
+    run([bin2hex, f"-mdfp={pack_dir}", elf])
     require_artifacts((elf, hex_file))
     base = write_build_evidence(
         out,

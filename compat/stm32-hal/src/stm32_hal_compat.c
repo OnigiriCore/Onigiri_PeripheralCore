@@ -1531,6 +1531,14 @@ static bool timer_channel(uint32_t channel, uint8_t *native_channel)
     return true;
 }
 
+static bool timer_mode_supported(uint32_t mode)
+{
+    return mode == TIM_COUNTERMODE_UP ||
+           mode == TIM_COUNTERMODE_CENTERALIGNED1 ||
+           mode == TIM_COUNTERMODE_CENTERALIGNED2 ||
+           mode == TIM_COUNTERMODE_CENTERALIGNED3;
+}
+
 HAL_StatusTypeDef HAL_TIM_PWM_Init(TIM_HandleTypeDef *handle)
 {
     if (handle == NULL || handle->Instance == NULL ||
@@ -1538,6 +1546,9 @@ HAL_StatusTypeDef HAL_TIM_PWM_Init(TIM_HandleTypeDef *handle)
         handle->Init.Period == UINT32_MAX ||
         handle->Init.Prescaler == UINT32_MAX) {
         return map_status(MCU_HAL_EINVAL);
+    }
+    if (!timer_mode_supported(handle->Init.CounterMode)) {
+        return map_status(MCU_HAL_ENOTSUP);
     }
     return map_status(MCU_HAL_OK);
 }
@@ -1575,28 +1586,38 @@ HAL_StatusTypeDef HAL_TIM_PWM_ConfigChannel(
     uint64_t denominator;
     mcu_hal_pwm_config_t pwm_config;
 
-    if (handle == NULL || handle->Instance == NULL || config == NULL ||
-        !timer_channel(channel, &native_channel)) {
+    if (handle == NULL || handle->Instance == NULL || config == NULL) {
+        return map_status(MCU_HAL_EINVAL);
+    }
+    if (!timer_channel(channel, &native_channel)) {
         return map_status(MCU_HAL_EINVAL);
     }
     binding = find_tim(handle->Instance);
     if (binding == NULL) {
         return map_status(MCU_HAL_ESTATE);
     }
-    if (config->OCMode != TIM_OCMODE_PWM1 ||
-        config->Pulse > handle->Init.Period + UINT32_C(1)) {
+    if (!timer_mode_supported(handle->Init.CounterMode) ||
+        config->OCMode != TIM_OCMODE_PWM1 ||
+        (config->OCPolarity != TIM_OCPOLARITY_HIGH &&
+         config->OCPolarity != TIM_OCPOLARITY_LOW)) {
         return map_status(MCU_HAL_ENOTSUP);
     }
 
+    /* ConfigChannel can be called after the caller edits the handle.
+     * Bound the mode-adjusted divisor before multiplying by the period.
+     * A divisor above the clock cannot produce even one Hz. */
     period_count = (uint64_t)handle->Init.Period + UINT64_C(1);
-    denominator = ((uint64_t)handle->Init.Prescaler + UINT64_C(1)) *
-                  period_count;
+    denominator = (uint64_t)handle->Init.Prescaler + UINT64_C(1);
     if (handle->Init.CounterMode != TIM_COUNTERMODE_UP) {
-        denominator *= UINT64_C(2);
+        denominator *= UINT64_C(2);  /* at most 2^33 */
     }
-    if (denominator == 0u || denominator > binding->source_clock_hz) {
+    if (denominator > (uint64_t)binding->source_clock_hz / period_count) {
         return map_status(MCU_HAL_ERANGE);
     }
+    if ((uint64_t)config->Pulse > period_count) {
+        return map_status(MCU_HAL_ENOTSUP);
+    }
+    denominator *= period_count;
 
     memset(&pwm_config, 0, sizeof(pwm_config));
     pwm_config.frequency_hz =
@@ -1635,8 +1656,10 @@ HAL_StatusTypeDef HAL_TIM_PWM_Start(
     const mcu_hal_stm32_tim_binding_t *binding;
     uint8_t native_channel;
 
-    if (handle == NULL || handle->Instance == NULL ||
-        !timer_channel(channel, &native_channel)) {
+    if (handle == NULL || handle->Instance == NULL) {
+        return map_status(MCU_HAL_EINVAL);
+    }
+    if (!timer_channel(channel, &native_channel)) {
         return map_status(MCU_HAL_EINVAL);
     }
     binding = find_tim(handle->Instance);
@@ -1655,8 +1678,10 @@ HAL_StatusTypeDef HAL_TIM_PWM_Stop(
     const mcu_hal_stm32_tim_binding_t *binding;
     uint8_t native_channel;
 
-    if (handle == NULL || handle->Instance == NULL ||
-        !timer_channel(channel, &native_channel)) {
+    if (handle == NULL || handle->Instance == NULL) {
+        return map_status(MCU_HAL_EINVAL);
+    }
+    if (!timer_channel(channel, &native_channel)) {
         return map_status(MCU_HAL_EINVAL);
     }
     binding = find_tim(handle->Instance);
@@ -1685,8 +1710,11 @@ void mcu_hal_stm32_tim_set_compare(
     uint64_t period_count;
     uint32_t duty_ppm;
 
-    if (handle == NULL || handle->Instance == NULL ||
-        !timer_channel(channel, &native_channel)) {
+    if (handle == NULL || handle->Instance == NULL) {
+        s_last_status = MCU_HAL_EINVAL;
+        return;
+    }
+    if (!timer_channel(channel, &native_channel)) {
         s_last_status = MCU_HAL_EINVAL;
         return;
     }

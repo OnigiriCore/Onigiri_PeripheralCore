@@ -121,6 +121,7 @@ void ak_mock_reset(void);
 
 extern bool ak_mock_hold_spi_rx;
 extern uint8_t ak_mock_spi_reply;
+extern bool ak_mock_hold_stop;
 extern bool ak_mock_i2c_nack_next;
 extern bool ak_mock_i2c_collision_next;
 extern uint8_t ak_mock_i2c_rx_data[16];

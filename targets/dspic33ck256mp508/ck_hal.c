@@ -275,7 +275,10 @@ void mcu_hal_spi_close(uint8_t bus)
 
 static mcu_hal_status_t ck_i2c_error(void)
 {
-    if (I2C1STATbits.BCL != 0u || I2C1STATbits.IWCOL != 0u) {
+    if (I2C1STATbits.BCL != 0u) {
+        return MCU_HAL_ECOLLISION;
+    }
+    if (I2C1STATbits.IWCOL != 0u) {
         return MCU_HAL_ECOLLISION;
     }
     if (I2C1STATbits.I2COV != 0u) {
@@ -334,7 +337,12 @@ static mcu_hal_status_t ck_i2c_send(uint8_t byte,
     I2C1STATbits.IWCOL = 0u;
     I2C1TRN = byte;
     CK_HAL_TEST_HOOK(CK_HOOK_I2C_WRITE);
-    while (I2C1STATbits.TBF != 0u || I2C1STATbits.TRSTAT != 0u) {
+    for (;;) {
+        if (I2C1STATbits.TBF == 0u) {
+            if (I2C1STATbits.TRSTAT == 0u) {
+                break;
+            }
+        }
         status = ck_i2c_poll(deadline);
         if (status != MCU_HAL_OK) {
             return status;

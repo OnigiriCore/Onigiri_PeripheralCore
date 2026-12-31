@@ -4,13 +4,17 @@
 
 static uint64_t div_round_nearest_u64(uint64_t numerator, uint64_t denominator)
 {
-    return numerator / denominator +
-        (numerator % denominator >= denominator / UINT64_C(2) + denominator % UINT64_C(2));
+    const uint64_t half_up = denominator / UINT64_C(2) + denominator % UINT64_C(2);
+    const uint64_t correction = numerator % denominator >= half_up ?
+                                UINT64_C(1) : UINT64_C(0);
+    return numerator / denominator + correction;
 }
 
 static uint64_t div_ceil_u64(uint64_t numerator, uint64_t denominator)
 {
-    return numerator / denominator + (numerator % denominator != 0u);
+    const uint64_t correction = numerator % denominator != 0u ?
+                                UINT64_C(1) : UINT64_C(0);
+    return numerator / denominator + correction;
 }
 
 static uint64_t abs_diff_u64(uint64_t a, uint64_t b)

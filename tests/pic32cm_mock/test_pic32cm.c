@@ -16,6 +16,7 @@ extern bool p32_mock_cs_high;
 extern bool p32_mock_hold_spi_rx;
 extern uint8_t p32_mock_spi_reply;
 extern bool p32_mock_i2c_nack_next;
+extern bool p32_mock_hold_stop_sync;
 extern bool p32_mock_i2c_collision_next;
 extern uint8_t p32_mock_i2c_rx_data[16];
 extern size_t p32_mock_i2c_rx_length;
@@ -141,6 +142,25 @@ static void test_i2c(void)
     assert(p32_mock_events[p32_mock_event_count - 1u] == 0x400u);
 }
 
+static void test_nack_with_stop_sync_timeout(void)
+{
+    const uint8_t reg = 0x10u;
+    const mcu_hal_i2c_config_t cfg = { UINT32_C(100000), 30u };
+    const mcu_hal_i2c_transfer_t xfer = { UINT16_C(0x50), &reg, 1u, NULL, 0u };
+    reset_fixture();
+    assert(mcu_hal_i2c_open(0u, &cfg) == MCU_HAL_OK);
+    p32_mock_i2c_nack_next = true;
+    p32_mock_hold_stop_sync = true;
+    assert(mcu_hal_i2c_transfer(0u, &xfer) == MCU_HAL_ENACK);
+    assert((p32_mock_i2c_regs.I2CM.SERCOM_CTRLA & SERCOM_I2CM_CTRLA_ENABLE_Msk) == 0u);
+    assert(mcu_hal_i2c_transfer(0u, &xfer) == MCU_HAL_ESTATE);
+    p32_mock_hold_stop_sync = false;
+    p32_mock_i2c_regs.I2CM.SERCOM_SYNCBUSY = 0u;
+    assert(mcu_hal_i2c_open(0u, &cfg) == MCU_HAL_OK);
+    assert(mcu_hal_i2c_transfer(0u, &xfer) == MCU_HAL_OK);
+    mcu_hal_i2c_close(0u);
+}
+
 static void test_adc(void)
 {
     uint16_t raw = 0u;
@@ -183,6 +203,7 @@ int main(void)
     test_capabilities();
     test_spi();
     test_i2c();
+    test_nack_with_stop_sync_timeout();
     test_adc();
     puts("PIC32CM shared behavioral tests: PASS");
     return 0;

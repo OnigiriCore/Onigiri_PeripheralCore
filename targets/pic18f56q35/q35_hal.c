@@ -183,9 +183,13 @@ mcu_hal_status_t mcu_hal_gpio_write(mcu_hal_gpio_t pin, bool level)
     if (status != MCU_HAL_OK) {
         return status;
     }
-    if ((*port->tris & mask) != 0u ||
-        (port->ansel != NULL && (*port->ansel & mask) != 0u)) {
+    if ((*port->tris & mask) != 0u) {
         return MCU_HAL_ESTATE;
+    }
+    if (port->ansel != NULL) {
+        if ((*port->ansel & mask) != 0u) {
+            return MCU_HAL_ESTATE;
+        }
     }
     if (level) {
         *port->lat |= mask;
@@ -211,8 +215,10 @@ mcu_hal_status_t mcu_hal_gpio_read(mcu_hal_gpio_t pin, bool *level)
     if (status != MCU_HAL_OK) {
         return status;
     }
-    if (port->ansel != NULL && (*port->ansel & mask) != 0u) {
-        return MCU_HAL_ESTATE;
+    if (port->ansel != NULL) {
+        if ((*port->ansel & mask) != 0u) {
+            return MCU_HAL_ESTATE;
+        }
     }
     *level = (*port->port & mask) != 0u;
     return MCU_HAL_OK;
@@ -330,7 +336,11 @@ mcu_hal_status_t mcu_hal_spi_transfer(uint8_t bus,
                 goto done;
             }
         }
-        if (SPI1STATUSbits.RXRE != 0u || SPI1STATUSbits.TXWE != 0u) {
+        if (SPI1STATUSbits.RXRE != 0u) {
+            status = MCU_HAL_EIO;
+            goto done;
+        }
+        if (SPI1STATUSbits.TXWE != 0u) {
             status = MCU_HAL_EIO;
             goto done;
         }
@@ -430,7 +440,10 @@ static mcu_hal_status_t q35_i2c_error(void)
     if (I2C1ERRbits.BCLIF != 0u) {
         return MCU_HAL_ECOLLISION;
     }
-    if (I2C1ERRbits.NACKIF != 0u || I2C1CON1bits.ACKSTAT != 0u) {
+    if (I2C1ERRbits.NACKIF != 0u) {
+        return MCU_HAL_ENACK;
+    }
+    if (I2C1CON1bits.ACKSTAT != 0u) {
         return MCU_HAL_ENACK;
     }
     return MCU_HAL_OK;
@@ -453,7 +466,10 @@ static mcu_hal_status_t q35_i2c_abort(mcu_hal_status_t cause,
     }
 
     I2C1CON0bits.EN = 0u;
-    (void)q35_i2c_apply_profile();
+    if (q35_i2c_apply_profile() != MCU_HAL_OK) {
+        /* EN is already clear. Do not advertise an unusable bus. */
+        s_i2c_open = false;
+    }
     s_i2c_busy = false;
     return cause;
 }
@@ -553,7 +569,10 @@ mcu_hal_status_t mcu_hal_i2c_transfer(uint8_t bus,
     I2C1ERRbits.NACKIF = 0u;
     restart_pending = xfer->write_length != 0u && xfer->read_length != 0u;
 
-    if (I2C1STAT0bits.MMA != 0u || I2C1CON0bits.S != 0u) {
+    if (I2C1STAT0bits.MMA != 0u) {
+        return q35_i2c_abort(MCU_HAL_EBUSY, &deadline);
+    }
+    if (I2C1CON0bits.S != 0u) {
         return q35_i2c_abort(MCU_HAL_EBUSY, &deadline);
     }
 
@@ -588,13 +607,16 @@ mcu_hal_status_t mcu_hal_i2c_transfer(uint8_t bus,
                     restart_pending = false;
                 } else if (I2C1STAT1bits.TXBE != 0u &&
                            write_index < xfer->write_length) {
-                    I2C1TXB = xfer->write_data[write_index++];
+                    I2C1TXB = xfer->write_data[write_index];
+                    ++write_index;
                 }
             }
 
-            if (!restart_pending && I2C1STAT1bits.RXBF != 0u &&
-                read_index < xfer->read_length) {
-                xfer->read_data[read_index++] = I2C1RXB;
+            if (!restart_pending) {
+                if (I2C1STAT1bits.RXBF != 0u && read_index < xfer->read_length) {
+                    xfer->read_data[read_index] = I2C1RXB;
+                    ++read_index;
+                }
             }
 
             status = q35_deadline_poll(&deadline);
@@ -617,7 +639,8 @@ mcu_hal_status_t mcu_hal_i2c_transfer(uint8_t bus,
                 return q35_i2c_abort(status, &deadline);
             }
             if (I2C1STAT1bits.RXBF != 0u && read_index < xfer->read_length) {
-                xfer->read_data[read_index++] = I2C1RXB;
+                xfer->read_data[read_index] = I2C1RXB;
+                ++read_index;
             }
             status = q35_deadline_poll(&deadline);
             if (status != MCU_HAL_OK) {
@@ -626,9 +649,11 @@ mcu_hal_status_t mcu_hal_i2c_transfer(uint8_t bus,
         }
     }
 
-    if (xfer->read_length != 0u && I2C1STAT1bits.RXBF != 0u &&
-        read_index < xfer->read_length) {
-        xfer->read_data[read_index++] = I2C1RXB;
+    if (xfer->read_length != 0u) {
+        if (I2C1STAT1bits.RXBF != 0u && read_index < xfer->read_length) {
+            xfer->read_data[read_index] = I2C1RXB;
+            ++read_index;
+        }
     }
     status = q35_i2c_error();
     if (status == MCU_HAL_OK) {
@@ -751,7 +776,10 @@ mcu_hal_status_t mcu_hal_adc_read_raw(uint8_t instance,
         s_adc_busy = false;
         return status;
     }
-    *raw = (uint16_t)((((uint16_t)ADRESH << 8) | ADRESL) & 0x03FFu);
+    /* ADGO is clear. Sequence the two volatile accesses explicitly. */
+    const uint8_t low = ADRESL;
+    const uint8_t high = ADRESH;
+    *raw = (uint16_t)((((uint16_t)high << 8u) | low) & 0x03FFu);
     s_adc_busy = false;
     return MCU_HAL_OK;
 }

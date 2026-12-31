@@ -7,6 +7,7 @@ bool p32_mock_cs_high;
 bool p32_mock_hold_spi_rx;
 uint8_t p32_mock_spi_reply;
 bool p32_mock_i2c_nack_next;
+bool p32_mock_hold_stop_sync;
 bool p32_mock_i2c_collision_next;
 uint8_t p32_mock_i2c_rx_data[16];
 size_t p32_mock_i2c_rx_length;
@@ -81,6 +82,10 @@ void p32_mock_hook(unsigned event)
             break;
         case 5u: /* I2C stop */
             record(0x400u);
+            if (p32_mock_hold_stop_sync) {
+                p32_mock_i2c_regs.I2CM.SERCOM_SYNCBUSY = 1u;
+                break;
+            }
             p32_mock_i2c_regs.I2CM.SERCOM_STATUS =
                 (p32_mock_i2c_regs.I2CM.SERCOM_STATUS &
                  (uint16_t)~SERCOM_I2CM_STATUS_BUSSTATE_Msk) |
@@ -103,6 +108,7 @@ void p32_mock_reset(void)
         SERCOM_I2CM_STATUS_BUSSTATE(1u);
     p32_mock_cs_high = true;
     p32_mock_hold_spi_rx = false;
+    p32_mock_hold_stop_sync = false;
     p32_mock_spi_reply = 0u;
     p32_mock_i2c_nack_next = false;
     p32_mock_i2c_collision_next = false;

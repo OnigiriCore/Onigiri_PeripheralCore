@@ -245,10 +245,16 @@ void mcu_hal_spi_close(uint8_t bus)
 
 static mcu_hal_status_t ak_i2c_error(void)
 {
-    if (I2C1STAT1bits.BCL != 0u || I2C1STAT1bits.IWCOL != 0u) {
+    if (I2C1STAT1bits.BCL != 0u) {
         return MCU_HAL_ECOLLISION;
     }
-    if (I2C1STAT1bits.I2COV != 0u || I2C1STAT2bits.ERR != 0u) {
+    if (I2C1STAT1bits.IWCOL != 0u) {
+        return MCU_HAL_ECOLLISION;
+    }
+    if (I2C1STAT1bits.I2COV != 0u) {
+        return MCU_HAL_EIO;
+    }
+    if (I2C1STAT2bits.ERR != 0u) {
         return MCU_HAL_EIO;
     }
     return MCU_HAL_OK;
@@ -310,8 +316,12 @@ static mcu_hal_status_t ak_i2c_send(
     I2C1STAT1bits.IWCOL = 0u;
     I2C1TRN = byte;
     AK_HAL_TEST_HOOK(AK_HOOK_I2C_WRITE);
-    while (I2C1STAT1bits.TBF != 0u ||
-           I2C1STAT1bits.TRSTAT != 0u) {
+    for (;;) {
+        if (I2C1STAT1bits.TBF == 0u) {
+            if (I2C1STAT1bits.TRSTAT == 0u) {
+                break;
+            }
+        }
         status = ak_i2c_poll(deadline);
         if (status != MCU_HAL_OK) {
             return status;
@@ -374,7 +384,17 @@ static mcu_hal_status_t ak_i2c_abort(
     const mcu_hal_deadline_t *deadline)
 {
     if (I2C1CON1bits.ON != 0u) {
-        (void)ak_i2c_stop(deadline);
+        const mcu_hal_status_t stop_status = ak_i2c_stop(deadline);
+        /* A latched collision can survive STOP. Only a still-pending STOP
+         * prevents profile reuse. Keep the original transaction error. */
+        if (stop_status != MCU_HAL_OK) {
+            if (I2C1CON1bits.PEN != 0u) {
+                I2C1CON1bits.ON = 0u;
+                s_i2c_open = false;
+                s_i2c_busy = false;
+                return cause;
+            }
+        }
     }
     ak_i2c_apply_profile();
     s_i2c_busy = false;

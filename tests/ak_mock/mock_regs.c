@@ -25,6 +25,7 @@ volatile ak_wdt_bits_t WDTCONbits;
 
 bool ak_mock_hold_spi_rx;
 uint8_t ak_mock_spi_reply;
+bool ak_mock_hold_stop;
 bool ak_mock_i2c_nack_next;
 bool ak_mock_i2c_collision_next;
 uint8_t ak_mock_i2c_rx_data[16];
@@ -96,7 +97,9 @@ void ak_mock_hook(unsigned event)
             break;
         case 7u:
             record(event);
-            I2C1CON1bits.PEN = 0u;
+            if (!ak_mock_hold_stop) {
+                I2C1CON1bits.PEN = 0u;
+            }
             break;
         case 8u:
             if (!ak_mock_hold_adc_power) {
@@ -137,6 +140,7 @@ void ak_mock_reset(void)
     memset((void *)&AD1CH0CONbits, 0, sizeof(AD1CH0CONbits));
     memset((void *)&AD1SWTRGbits, 0, sizeof(AD1SWTRGbits));
     memset((void *)&WDTCONbits, 0, sizeof(WDTCONbits));
+    ak_mock_hold_stop = false;
     ak_mock_hold_spi_rx = false;
     ak_mock_spi_reply = 0u;
     ak_mock_i2c_nack_next = false;
