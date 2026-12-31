@@ -71,7 +71,8 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/pmu/test_ak_pmu.c -o build
 ```
 
 Separate compile probes require XC-DSC and the matching MP DFP.
-Set DFP to the pack's xc-dsc support directory.
+Set DFP to the pack's compiler support directory (xc16 for MP 1.6.273).
+The exact MP headers declare HPSEL0 and HPSEL1.
 
 ```sh
 mkdir -p build
