@@ -1,0 +1,38 @@
+name: PeripheralCore host
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run public regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/check_snapshot.py
+          python3 tools/publication_manifest.py --output "$RUNNER_TEMP/inventory.json"
+          python3 -c 'import json,sys; sys.exit(bool(json.load(open(sys.argv[1]))["findings"]))' "$RUNNER_TEMP/inventory.json"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -Iinclude tests/pmu/test_ak_pmu.c -o "$RUNNER_TEMP/pmu"
+          "$RUNNER_TEMP/pmu"
+          python3 tools/mcu.py arm-compat
+          python3 tools/validate_arm_migration.py
+          python3 harness/mcu_hal/run.py --mode migration
+          python3 tools/mcu.py smoke
+          python3 tools/migration_accelerator.py self-test
+          python3 -m unittest discover -s tests/migration_accelerator -v
+          python3 examples/migration/stm32-representative/run_trials.py --check
+          python3 examples/migration/actual/validate_migrations.py
+          python3 -m py_compile tools/*.py harness/mcu_hal/*.py
+          for f in tools/*.sh; do bash -n "$f"; done
