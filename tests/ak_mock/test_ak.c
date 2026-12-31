@@ -155,6 +155,25 @@ static void test_spi_ready_deadline(void)
     mcu_hal_spi_close(0u);
 }
 
+static void test_nack_with_stuck_stop(void)
+{
+    const uint8_t tx = 1u;
+    const mcu_hal_i2c_config_t cfg = {UINT32_C(100000), 30u};
+    const mcu_hal_i2c_transfer_t xfer = {UINT16_C(0x50), &tx, 1u, NULL, 0u};
+    reset_fixture();
+    assert(mcu_hal_i2c_open(0u, &cfg) == MCU_HAL_OK);
+    ak_mock_hold_stop = true;
+    ak_mock_i2c_nack_next = true;
+    assert(mcu_hal_i2c_transfer(0u, &xfer) == MCU_HAL_ENACK);
+    assert(I2C1CON1bits.ON == 0u);
+    assert(mcu_hal_i2c_transfer(0u, &xfer) == MCU_HAL_ESTATE);
+    ak_mock_hold_stop = false;
+    I2C1CON1bits.PEN = 0u;
+    assert(mcu_hal_i2c_open(0u, &cfg) == MCU_HAL_OK);
+    assert(mcu_hal_i2c_transfer(0u, &xfer) == MCU_HAL_OK);
+    mcu_hal_i2c_close(0u);
+}
+
 static void test_i2c_ready_deadline(void)
 {
     const uint8_t tx[16] = {0};
@@ -170,6 +189,7 @@ static void test_i2c_ready_deadline(void)
 int main(void)
 {
     test_spi_ready_deadline();
+    test_nack_with_stuck_stop();
     test_i2c_ready_deadline();
     test_spi();
     test_i2c();

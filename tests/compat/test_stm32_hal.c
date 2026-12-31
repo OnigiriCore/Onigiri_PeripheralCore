@@ -276,6 +276,58 @@ static void test_tick_units_and_wrap(void)
     assert((uint32_t)(HAL_GetTick() - before) == 1u);
 }
 
+static void test_pwm_invalid_configuration(void)
+{
+    const mcu_hal_stm32_tim_binding_t binding = {0u, UINT32_C(48000000), 20u};
+    TIM_HandleTypeDef timer = {0};
+    TIM_OC_InitTypeDef output = {0};
+    const uint32_t prescalers[] = {
+        UINT32_C(2147549183), UINT32_C(2147549184), UINT32_C(2147549185)
+    };
+    size_t i;
+
+    fixture();
+    assert(mcu_hal_stm32_tim_bind(TIM1, &binding) == MCU_HAL_OK);
+    timer.Instance = TIM1;
+    timer.Init.CounterMode = TIM_COUNTERMODE_CENTERALIGNED1;
+    timer.Init.Period = UINT32_C(4294836225);
+    output.OCMode = TIM_OCMODE_PWM1;
+    output.Pulse = UINT32_C(2147418113);
+    output.OCPolarity = TIM_OCPOLARITY_HIGH;
+    for (i = 0u; i < sizeof(prescalers) / sizeof(prescalers[0]); ++i) {
+        /* Middle case would compute 2^64 + 4 before truncation. */
+        timer.Init.Prescaler = prescalers[i];
+        assert(HAL_TIM_PWM_ConfigChannel(&timer, &output, TIM_CHANNEL_1) == HAL_ERROR);
+        assert(mcu_hal_stm32_last_status() == MCU_HAL_ERANGE);
+        assert(mock_native.pwm_open_calls == 0u);
+    }
+    timer.Init.Prescaler = 47u;
+    timer.Init.Period = 999u;
+    output.Pulse = 250u;
+    assert(HAL_TIM_PWM_Init(&timer) == HAL_OK);
+    assert(HAL_TIM_PWM_ConfigChannel(&timer, &output, TIM_CHANNEL_1) == HAL_OK);
+    assert(mock_native.pwm_config.frequency_hz == 500u);
+    assert(mock_native.pwm_config.duty_ppm == 250000u);
+    timer.Init.CounterMode = 4u;
+    assert(HAL_TIM_PWM_Init(&timer) == HAL_ERROR);
+    assert(HAL_TIM_PWM_ConfigChannel(&timer, &output, TIM_CHANNEL_1) == HAL_ERROR);
+    assert(mcu_hal_stm32_last_status() == MCU_HAL_ENOTSUP);
+    timer.Init.CounterMode = TIM_COUNTERMODE_UP;
+    output.OCPolarity = 2u;
+    assert(HAL_TIM_PWM_ConfigChannel(&timer, &output, TIM_CHANNEL_1) == HAL_ERROR);
+    assert(mcu_hal_stm32_last_status() == MCU_HAL_ENOTSUP);
+    output.OCPolarity = TIM_OCPOLARITY_LOW;
+    timer.Init.Period = UINT32_MAX;
+    assert(HAL_TIM_PWM_ConfigChannel(&timer, &output, TIM_CHANNEL_1) == HAL_ERROR);
+    assert(mock_native.pwm_open_calls == 1u);
+    assert(mock_native.pwm_close_calls == 0u);
+    assert(timer.CompatOpen[0]);
+    timer.Init.Period = 999u;
+    assert(HAL_TIM_PWM_ConfigChannel(&timer, &output, TIM_CHANNEL_1) == HAL_OK);
+    assert(mock_native.pwm_config.polarity == MCU_HAL_PWM_POLARITY_ACTIVE_LOW);
+    assert(HAL_TIM_PWM_DeInit(&timer) == HAL_OK);
+}
+
 int main(void)
 {
     test_tick_units_and_wrap();
@@ -284,6 +336,7 @@ int main(void)
     test_i2c();
     test_adc();
     test_pwm_and_wdt();
+    test_pwm_invalid_configuration();
     puts("STM32 blocking HAL compatibility tests: PASS");
     return 0;
 }

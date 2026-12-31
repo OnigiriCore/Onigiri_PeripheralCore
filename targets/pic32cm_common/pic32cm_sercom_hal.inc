@@ -15,6 +15,14 @@
 #include "mcu_hal/time.h"
 #include "mcu_hal/wdt.h"
 
+#ifndef P32_MOCKING
+static mcu_hal_status_t p32_target_adc_open(
+    const mcu_hal_adc_config_t *cfg);
+static mcu_hal_status_t p32_target_adc_read(
+    uint16_t *raw, mcu_hal_tick_t timeout_ticks);
+static void p32_target_adc_close(void);
+#endif
+
 #ifndef P32_HAL_TEST_HOOK
 #define P32_HAL_TEST_HOOK(event) ((void)(event))
 #endif
@@ -268,8 +276,10 @@ static mcu_hal_status_t p32_spi_wait_flag(
 
     for (;;) {
         if ((P32_SPI_REGS->SPI.SERCOM_INTFLAG &
-             SERCOM_SPI_INTFLAG_ERROR_Msk) != 0u ||
-            (P32_SPI_REGS->SPI.SERCOM_STATUS &
+             SERCOM_SPI_INTFLAG_ERROR_Msk) != 0u) {
+            return MCU_HAL_EIO;
+        }
+        if ((P32_SPI_REGS->SPI.SERCOM_STATUS &
              SERCOM_SPI_STATUS_BUFOVF_Msk) != 0u) {
             return MCU_HAL_EIO;
         }
@@ -477,11 +487,15 @@ static mcu_hal_status_t p32_i2c_abort(
     mcu_hal_status_t cause,
     const mcu_hal_deadline_t *deadline)
 {
-    (void)p32_i2c_stop(deadline);
+    const mcu_hal_status_t stop_status = p32_i2c_stop(deadline);
     P32_I2C_CLEAR_STATUS(SERCOM_I2CM_STATUS_ARBLOST_Msk |
                          SERCOM_I2CM_STATUS_BUSERR_Msk |
                          SERCOM_I2CM_STATUS_RXNACK_Msk);
-    if (p32_i2c_apply_profile(deadline) != MCU_HAL_OK) {
+    /* An expired STOP has no remaining budget for reconfiguration.
+     * Other errors may be the original, still-latched bus flags. */
+    const mcu_hal_status_t recovery = stop_status == MCU_HAL_ETIMEOUT ?
+        stop_status : p32_i2c_apply_profile(deadline);
+    if (recovery != MCU_HAL_OK) {
         P32_I2C_REGS->I2CM.SERCOM_CTRLA &= ~SERCOM_I2CM_CTRLA_ENABLE_Msk;
         s_i2c_open = false;
     }

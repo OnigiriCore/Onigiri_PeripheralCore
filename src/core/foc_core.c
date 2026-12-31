@@ -16,15 +16,23 @@ static const int16_t s_sin_q15[65] = {
 
 static int32_t clamp_i32(int32_t x, int32_t lo, int32_t hi)
 {
-    if (x < lo) return lo;
-    if (x > hi) return hi;
+    if (x < lo) {
+        return lo;
+    }
+    if (x > hi) {
+        return hi;
+    }
     return x;
 }
 
 static uint32_t clamp_u32(uint32_t x, uint32_t lo, uint32_t hi)
 {
-    if (x < lo) return lo;
-    if (x > hi) return hi;
+    if (x < lo) {
+        return lo;
+    }
+    if (x > hi) {
+        return hi;
+    }
     return x;
 }
 
@@ -34,11 +42,15 @@ static int16_t sin_q15(uint16_t angle_u16)
     uint32_t phase = (uint32_t)angle_u16 & 0x3fffu;
     uint32_t idx, frac;
     int32_t val;
-    if ((quadrant & 1u) != 0u) phase = 16384u - phase;
+    if ((quadrant & 1u) != 0u) {
+        phase = 16384u - phase;
+    }
     idx = phase >> 8;
     frac = phase & 255u;
     val = s_sin_q15[idx];
-    if (idx < 64u) val += ((s_sin_q15[idx + 1u] - val) * (int32_t)frac + 128) / 256;
+    if (idx < 64u) {
+        val += ((s_sin_q15[idx + 1u] - val) * (int32_t)frac + 128) / 256;
+    }
     return (int16_t)(quadrant >= 2u ? -val : val);
 }
 
@@ -47,13 +59,32 @@ static int16_t cos_q15(uint16_t angle_u16)
     return sin_q15((uint16_t)(angle_u16 + 16384u));
 }
 
-/* Widen before multiply. Floor division preserves the original arithmetic
- * right-shift rounding for negative products without relying on signed shifts. */
+/* Floor division by 2^bits (bits = 1, 14 or 15). For negative x,
+ * floor(x / d) = -1 - floor((-(x + 1)) / d), including INT32_MIN.
+ * Keep the shift unsigned and preserve the Q-format rounding direction. */
+static inline int32_t floor_shift(int32_t x, uint8_t bits)
+{
+    if (x < 0) {
+        const int32_t complement = -(x + 1);
+        const uint32_t magnitude = (uint32_t)complement;
+        const uint32_t scaled = magnitude >> bits;
+        return -1 - (int32_t)scaled;
+    }
+    const uint32_t scaled = (uint32_t)x >> bits;
+    return (int32_t)scaled;
+}
+
 static int64_t q15_mul(int32_t a, int32_t b)
 {
-    int64_t product = (int64_t)a * b;
-    int64_t q = product / 32768;
-    return q - (product < 0 && product % 32768 != 0);
+    const int64_t product = (int64_t)a * b;
+    if (product < 0) {
+        const int64_t complement = -(product + INT64_C(1));
+        const uint64_t magnitude = (uint64_t)complement;
+        const uint64_t scaled = magnitude >> 15u;
+        return -INT64_C(1) - (int64_t)scaled;
+    }
+    const uint64_t scaled = (uint64_t)product >> 15u;
+    return (int64_t)scaled;
 }
 
 static bool valid_pi(const mcu_hal_foc_pi_t *pi)
@@ -74,12 +105,20 @@ static int32_t pi_step(mcu_hal_foc_pi_t *pi, int32_t err_q15)
     int64_t i_delta = q15_mul(pi->ki_q15, err_q15);
     int64_t next_i = (int64_t)pi->integral + i_delta;
     int64_t out;
-    if (next_i > pi->out_limit_q15) next_i = pi->out_limit_q15;
-    if (next_i < -pi->out_limit_q15) next_i = -pi->out_limit_q15;
+    if (next_i > pi->out_limit_q15) {
+        next_i = pi->out_limit_q15;
+    }
+    if (next_i < -pi->out_limit_q15) {
+        next_i = -pi->out_limit_q15;
+    }
     out = p_term + next_i;
     /* This is still independent-axis anti-windup, not vector limiting. */
-    if (out > pi->out_limit_q15) return pi->out_limit_q15;
-    if (out < -pi->out_limit_q15) return -pi->out_limit_q15;
+    if (out > pi->out_limit_q15) {
+        return pi->out_limit_q15;
+    }
+    if (out < -pi->out_limit_q15) {
+        return -pi->out_limit_q15;
+    }
     pi->integral = (int32_t)next_i;
     return (int32_t)out;
 }
@@ -90,7 +129,9 @@ mcu_hal_status_t mcu_hal_foc_init(mcu_hal_foc_t *foc,
                                   int32_t kp_q15,
                                   int32_t ki_q15)
 {
-    if (!foc) return MCU_HAL_EINVAL;
+    if (foc == NULL) {
+        return MCU_HAL_EINVAL;
+    }
     memset(foc, 0, sizeof(*foc));
     if (!valid_pwm(pwm_period_ticks, deadtime_ticks) || kp_q15 < 0 || ki_q15 < 0) {
         foc->fault_mask = MCU_HAL_FOC_FAULT_CONFIG;
@@ -113,7 +154,9 @@ mcu_hal_status_t mcu_hal_foc_init(mcu_hal_foc_t *foc,
 
 void mcu_hal_foc_safe_stop(mcu_hal_foc_t *foc, uint32_t fault_bit)
 {
-    if (!foc) return;
+    if (foc == NULL) {
+        return;
+    }
     foc->fault_mask |= fault_bit;
     foc->outputs_enabled = false;
     foc->pi_d.integral = 0;
@@ -121,6 +164,15 @@ void mcu_hal_foc_safe_stop(mcu_hal_foc_t *foc, uint32_t fault_bit)
     foc->duty_u = foc->pwm_period_ticks / 2u;
     foc->duty_v = foc->pwm_period_ticks / 2u;
     foc->duty_w = foc->pwm_period_ticks / 2u;
+}
+
+static inline uint32_t phase_duty(int32_t half, int32_t phase,
+                                  int32_t scale, uint32_t period)
+{
+    /* |phase| <= 32767 and 0 <= scale <= half - minimum duty. */
+    const int64_t ticks = (int64_t)half + q15_mul(phase, scale);
+    return clamp_u32((uint32_t)ticks, MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
+                     period - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
 }
 
 mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t *in)
@@ -131,8 +183,10 @@ mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t 
     int32_t half_per, scale, ic;
     uint32_t du, dv, dw;
 
-    if (!foc) return MCU_HAL_EINVAL;
-    if (!in || !valid_pwm(foc->pwm_period_ticks, foc->deadtime_ticks) ||
+    if (foc == NULL) {
+        return MCU_HAL_EINVAL;
+    }
+    if (in == NULL || !valid_pwm(foc->pwm_period_ticks, foc->deadtime_ticks) ||
         foc->max_current_q15 <= 0 || !valid_pi(&foc->pi_d) || !valid_pi(&foc->pi_q)) {
         mcu_hal_foc_safe_stop(foc, MCU_HAL_FOC_FAULT_CONFIG);
         return MCU_HAL_EINVAL;
@@ -170,28 +224,40 @@ mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t 
     c = cos_q15(foc->elec_angle_u16);
 
     i_alpha = (int32_t)in->ia_q15;
-    i_beta = (((int32_t)in->ia_q15 + 2 * (int32_t)in->ib_q15) * 18919) >> 15;
+    i_beta = floor_shift(((int32_t)in->ia_q15 + 2 * (int32_t)in->ib_q15) * 18919, 15u);
 
-    id = (i_alpha * c + i_beta * s) >> 15;
-    iq = (-i_alpha * s + i_beta * c) >> 15;
+    id = floor_shift(i_alpha * c + i_beta * s, 15u);
+    iq = floor_shift(-i_alpha * s + i_beta * c, 15u);
     foc->id_meas_q15 = (int16_t)clamp_i32(id, -32767, 32767);
     foc->iq_meas_q15 = (int16_t)clamp_i32(iq, -32767, 32767);
 
     vd = pi_step(&foc->pi_d, (int32_t)in->id_ref_q15 - id);
     vq = pi_step(&foc->pi_q, (int32_t)in->iq_ref_q15 - iq);
 
-    v_alpha = (vd * c - vq * s) >> 15;
-    v_beta  = (vd * s + vq * c) >> 15;
+    v_alpha = floor_shift(vd * c - vq * s, 15u);
+    v_beta = floor_shift(vd * s + vq * c, 15u);
 
     va = v_alpha;
     /* 28378 is sqrt(3) in Q14. The final shift supplies the phase's /2. */
-    sqrt3_beta = (v_beta * 28378) >> 14;
-    vb = (-v_alpha + sqrt3_beta) >> 1;
-    vc = (-v_alpha - sqrt3_beta) >> 1;
+    sqrt3_beta = floor_shift(v_beta * 28378, 14u);
+    vb = floor_shift(-v_alpha + sqrt3_beta, 1u);
+    vc = floor_shift(-v_alpha - sqrt3_beta, 1u);
 
-    vmin = va; if (vb < vmin) vmin = vb; if (vc < vmin) vmin = vc;
-    vmax = va; if (vb > vmax) vmax = vb; if (vc > vmax) vmax = vc;
-    voff = (vmin + vmax) >> 1;
+    vmin = va;
+    if (vb < vmin) {
+        vmin = vb;
+    }
+    if (vc < vmin) {
+        vmin = vc;
+    }
+    vmax = va;
+    if (vb > vmax) {
+        vmax = vb;
+    }
+    if (vc > vmax) {
+        vmax = vc;
+    }
+    voff = floor_shift(vmin + vmax, 1u);
 
     va = clamp_i32(va - voff, -32767, 32767);
     vb = clamp_i32(vb - voff, -32767, 32767);
@@ -199,17 +265,13 @@ mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t 
 
     half_per = (int32_t)(foc->pwm_period_ticks / 2u);
     scale = half_per - (int32_t)MCU_HAL_FOC_PWM_MIN_DUTY_TICKS;
-    if (scale < 0) scale = 0;
+    if (scale < 0) {
+        scale = 0;
+    }
 
-    du = clamp_u32((uint32_t)((int64_t)half_per + q15_mul(va, scale)),
-                   MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
-                   foc->pwm_period_ticks - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
-    dv = clamp_u32((uint32_t)((int64_t)half_per + q15_mul(vb, scale)),
-                   MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
-                   foc->pwm_period_ticks - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
-    dw = clamp_u32((uint32_t)((int64_t)half_per + q15_mul(vc, scale)),
-                   MCU_HAL_FOC_PWM_MIN_DUTY_TICKS,
-                   foc->pwm_period_ticks - MCU_HAL_FOC_PWM_MIN_DUTY_TICKS);
+    du = phase_duty(half_per, va, scale, foc->pwm_period_ticks);
+    dv = phase_duty(half_per, vb, scale, foc->pwm_period_ticks);
+    dw = phase_duty(half_per, vc, scale, foc->pwm_period_ticks);
 
     foc->duty_u = du;
     foc->duty_v = dv;
