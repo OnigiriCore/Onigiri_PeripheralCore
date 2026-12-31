@@ -2,7 +2,17 @@
 
 # Onigiri PeripheralCore
 
-**Portable C11 peripherals for PIC18, dsPIC33 and PIC32CM**
+[![Public regression](https://github.com/OnigiriCore/Onigiri_PeripheralCore/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/OnigiriCore/Onigiri_PeripheralCore/actions/workflows/regression.yml)
+
+**One C11 API across PIC18, dsPIC33 and PIC32CM.**
+
+[Quick start](#try-it-locally) · [Performance counters](#dspic33ak-performance-counters) · [Validation](#validation-status)
+
+| Task | Start here |
+|---|---|
+| Check driver behavior on your laptop | [Host tests](#try-it-locally) |
+| Plan an STM32 port | [Migration guide](docs/migration/ARM_MIGRATION.md) |
+| Count cycles and stalls on dsPIC33AK | [PMU probe](tests/pmu/probe.c) · [AK Profiler](https://github.com/OnigiriCore/AKProfiler) |
 
 [日本語](README.ja.md) · [Device support](SUPPORT_MATRIX.md) · [HAL contract](docs/contracts/HAL_CONTRACT.md) · [Migration guide](docs/migration/ARM_MIGRATION.md)
 
@@ -81,5 +91,7 @@ for part in 506 512; do
     -Iinclude -Itargets/dspic33ak512mps$part -c tests/pmu/probe.c -o build/pmu$part.o || exit 1
 done
 ```
+
+XC-DSC 4.00 with MP DFP 1.6.273 compiled and linked the probe for both MPS506 and MPS512.
 
 Host tests do not verify register definitions, device timing or hardware counts.
