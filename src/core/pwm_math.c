@@ -69,9 +69,7 @@ mcu_hal_status_t mcu_hal_pwm_quantize(
         requested_denominator = (uint64_t)cfg->frequency_hz *
                                 (uint64_t)alignment_factor *
                                 (uint64_t)prescaler;
-        if (requested_denominator == 0u) {
-            continue;
-        }
+        /* Each factor is nonzero and the product was checked above. */
         period = constraints->never_exceed_requested_frequency ?
             div_ceil_u64(constraints->source_clock_hz, requested_denominator) :
             div_round_nearest_u64(constraints->source_clock_hz, requested_denominator);
@@ -113,9 +111,7 @@ mcu_hal_status_t mcu_hal_pwm_quantize(
             MCU_HAL_PWM_DUTY_SCALE_PPM);
         uint64_t actual_duty;
 
-        if (compare > best_period) {
-            compare = best_period;
-        }
+        /* duty_ppm <= DUTY_SCALE_PPM, hence rounding cannot exceed best_period. */
         actual_duty = div_round_nearest_u64(
             compare * MCU_HAL_PWM_DUTY_SCALE_PPM,
             best_period);

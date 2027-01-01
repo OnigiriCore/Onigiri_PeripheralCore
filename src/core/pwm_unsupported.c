@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
-#include "mcu_hal/pwm.h"
+#include "mcu_hal/pwm_io.h"
 
 mcu_hal_status_t mcu_hal_pwm_open(
     uint8_t instance,

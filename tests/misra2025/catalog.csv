@@ -1,0 +1,224 @@
+id,category,review_focus
+Dir 1.1,Required,ABI implementation choices
+Dir 1.2,Advisory,extension inventory
+Dir 2.1,Required,per-unit production compiler logs
+Dir 3.1,Required,requirement-to-test trace
+Dir 4.1,Required,failure injection and recovery
+Dir 4.2,Advisory,assembly documentation
+Dir 4.3,Required,assembly boundaries
+Dir 4.4,Advisory,disabled code inspection
+Dir 4.5,Advisory,visual name ambiguity
+Dir 4.6,Advisory,typedef widths
+Dir 4.7,Required,error propagation
+Dir 4.8,Advisory,opaque interfaces
+Dir 4.9,Advisory,macro alternatives
+Dir 4.10,Required,header reuse
+Dir 4.11,Required,library preconditions
+Dir 4.12,Required,allocator call graph
+Dir 4.13,Advisory,resource operation order
+Dir 4.14,Required,external input validation
+Dir 4.15,Required,floating point range
+Dir 5.1,Required,shared-state access and ISR review
+Dir 5.2,Required,lock ordering
+Dir 5.3,Required,thread startup policy
+Rule 1.1,Required,dialect diagnostics and translation limits
+Rule 1.3,Required,undefined behavior inventory
+Rule 1.4,Required,C11 feature inventory
+Rule 1.5,Required,obsolete constructs
+Rule 2.1,Required,unreachable paths
+Rule 2.2,Required,dead stores and operations
+Rule 2.3,Advisory,unused typedefs
+Rule 2.4,Advisory,unused tags
+Rule 2.5,Advisory,unused macros
+Rule 2.6,Advisory,label use
+Rule 2.7,Advisory,formal arguments
+Rule 2.8,Advisory,unused objects
+Rule 3.1,Required,comment delimiters
+Rule 3.2,Required,line splicing
+Rule 4.1,Required,escape termination
+Rule 4.2,Advisory,trigraphs
+Rule 5.1,Required,linker symbol significance
+Rule 5.2,Required,scope collisions
+Rule 5.3,Required,shadowing
+Rule 5.4,Required,macro collisions
+Rule 5.5,Required,macro versus object names
+Rule 5.6,Required,typedef uniqueness
+Rule 5.7,Required,tag uniqueness
+Rule 5.8,Required,external definition uniqueness
+Rule 5.9,Advisory,internal name collisions
+Rule 5.10,Required,reserved names
+Rule 6.1,Required,field base types
+Rule 6.2,Required,one-bit signed storage
+Rule 6.3,Required,union bit-fields
+Rule 7.1,Required,octal spelling
+Rule 7.2,Required,unsigned suffixes
+Rule 7.3,Required,ambiguous long suffix
+Rule 7.4,Required,string destinations
+Rule 7.5,Mandatory,constant macro operand type
+Rule 7.6,Required,minimum-width constants
+Rule 8.1,Required,explicit types
+Rule 8.2,Required,parameter prototypes
+Rule 8.3,Required,declaration consistency
+Rule 8.4,Required,visible external prototypes
+Rule 8.5,Required,interface ownership
+Rule 8.6,Required,one external definition
+Rule 8.7,Advisory,linkage minimization
+Rule 8.8,Required,internal linkage syntax
+Rule 8.9,Advisory,block locality
+Rule 8.10,Required,inline linkage
+Rule 8.11,Advisory,external array bounds
+Rule 8.12,Required,implicit enum duplicates
+Rule 8.13,Advisory,pointer target constness
+Rule 8.14,Required,restrict usage
+Rule 8.15,Required,alignment consistency
+Rule 8.16,Advisory,zero alignment
+Rule 8.17,Advisory,multiple alignments
+Rule 8.18,Required,header storage
+Rule 8.19,Advisory,external prototypes in C
+Rule 9.1,Mandatory,definite initialization
+Rule 9.2,Required,aggregate bracing
+Rule 9.3,Required,partial arrays
+Rule 9.4,Required,overwritten elements
+Rule 9.5,Required,designated array bounds
+Rule 9.6,Required,nested designators
+Rule 9.7,Mandatory,atomic initialization
+Rule 10.1,Required,essential operand categories
+Rule 10.2,Required,character arithmetic
+Rule 10.3,Required,assignment range and category
+Rule 10.4,Required,usual conversions
+Rule 10.5,Advisory,cast categories
+Rule 10.6,Required,composite assignment width
+Rule 10.7,Required,mixed composite expressions
+Rule 10.8,Required,composite casts
+Rule 11.1,Required,function pointer casts
+Rule 11.2,Required,incomplete type casts
+Rule 11.3,Required,object pointer compatibility
+Rule 11.4,Required,pointer and arithmetic conversions
+Rule 11.5,Advisory,void pointer narrowing
+Rule 11.6,Required,void pointer casts
+Rule 11.8,Required,qualifier loss
+Rule 11.9,Required,null representation
+Rule 11.10,Required,atomic qualification
+Rule 11.11,Required,pointer conditions
+Rule 12.1,Advisory,precedence
+Rule 12.2,Required,shift bounds and essential widths
+Rule 12.3,Advisory,comma expressions
+Rule 12.4,Advisory,unsigned constant wrap
+Rule 12.5,Mandatory,array parameter size
+Rule 12.6,Required,atomic member access
+Rule 13.1,Required,initializer effects
+Rule 13.2,Required,evaluation order
+Rule 13.3,Advisory,increment sequencing
+Rule 13.4,Advisory,assignment values
+Rule 13.5,Required,short-circuit effects
+Rule 13.6,Required,unevaluated effects
+Rule 14.1,Required,floating loop counters
+Rule 14.2,Required,for-loop structure
+Rule 14.3,Required,invariant control
+Rule 14.4,Required,Boolean controls
+Rule 15.1,Advisory,goto use
+Rule 15.2,Required,jump direction
+Rule 15.3,Required,jump scope
+Rule 15.4,Advisory,multiple loop exits
+Rule 15.5,Disapplied,exit style
+Rule 15.6,Required,body braces
+Rule 15.7,Required,terminal else
+Rule 16.1,Required,switch grammar
+Rule 16.2,Required,case nesting
+Rule 16.3,Required,case termination
+Rule 16.4,Required,default presence
+Rule 16.5,Required,default position
+Rule 16.6,Required,clause count
+Rule 16.7,Required,Boolean switch
+Rule 17.1,Required,variadic interface
+Rule 17.2,Required,recursive paths
+Rule 17.3,Mandatory,implicit declarations
+Rule 17.4,Mandatory,nonvoid exits
+Rule 17.5,Required,parameter array extent
+Rule 17.7,Required,ignored results
+Rule 17.8,Advisory,parameter writes
+Rule 17.9,Mandatory,noreturn control flow
+Rule 17.10,Required,noreturn declarations
+Rule 17.11,Advisory,non-returning definitions
+Rule 17.12,Advisory,function designator use
+Rule 17.13,Required,function qualifiers
+Rule 18.1,Required,pointer bounds
+Rule 18.2,Required,pointer distance provenance
+Rule 18.3,Required,ordered pointer comparisons
+Rule 18.4,Advisory,pointer arithmetic
+Rule 18.5,Advisory,indirection depth
+Rule 18.6,Required,escaping local storage
+Rule 18.7,Required,flexible members
+Rule 18.8,Required,variable array bounds
+Rule 18.9,Required,temporary lifetimes
+Rule 18.10,Mandatory,variably modified pointers
+Rule 19.1,Mandatory,overlapping assignments
+Rule 19.2,Advisory,union inventory
+Rule 19.3,Required,active union fields
+Rule 20.1,Advisory,include order
+Rule 20.2,Required,header-name characters
+Rule 20.3,Required,include form
+Rule 20.4,Required,keyword macros
+Rule 20.5,Advisory,undef inventory
+Rule 20.6,Required,directives within arguments
+Rule 20.7,Required,macro operand grouping
+Rule 20.8,Required,conditional expansion values
+Rule 20.9,Required,undefined preprocessor names
+Rule 20.10,Advisory,stringification and pasting
+Rule 20.11,Required,mixed operators
+Rule 20.12,Required,macro argument reuse
+Rule 20.13,Required,directive syntax
+Rule 20.14,Required,file nesting
+Rule 20.15,Required,reserved macros
+Rule 21.3,Required,heap APIs
+Rule 21.4,Required,nonlocal jumps
+Rule 21.5,Required,signals
+Rule 21.6,Required,stdio calls
+Rule 21.7,Required,string conversions
+Rule 21.8,Required,termination calls
+Rule 21.9,Required,stdlib search and sort
+Rule 21.10,Required,calendar calls
+Rule 21.11,Advisory,generic math
+Rule 21.12,Required,floating environment
+Rule 21.13,Mandatory,character argument domain
+Rule 21.14,Required,text comparison
+Rule 21.15,Required,buffer type compatibility
+Rule 21.16,Required,memcmp operand classes
+Rule 21.17,Mandatory,string bounds
+Rule 21.18,Mandatory,size arguments
+Rule 21.19,Mandatory,library-owned storage
+Rule 21.20,Mandatory,library pointer lifetime
+Rule 21.21,Required,command processor
+Rule 21.22,Mandatory,generic math domain
+Rule 21.23,Required,multi-argument math types
+Rule 21.24,Required,PRNG calls
+Rule 21.25,Required,memory ordering
+Rule 21.26,Required,timed mutex preconditions
+Rule 22.1,Required,resource release
+Rule 22.2,Mandatory,free provenance
+Rule 22.3,Required,conflicting stream modes
+Rule 22.4,Mandatory,read-only stream writes
+Rule 22.5,Mandatory,FILE internals
+Rule 22.6,Mandatory,closed stream lifetime
+Rule 22.7,Required,EOF comparisons
+Rule 22.8,Required,errno before call
+Rule 22.9,Required,errno after call
+Rule 22.10,Required,errno provenance
+Rule 22.11,Required,thread completion
+Rule 22.12,Mandatory,thread storage lifetimes
+Rule 22.13,Required,thread object types
+Rule 22.14,Mandatory,synchronization initialization
+Rule 22.15,Required,thread storage validity
+Rule 22.16,Required,unlock before exit
+Rule 22.17,Required,mutex ownership
+Rule 22.18,Required,recursive locking
+Rule 22.19,Required,condition variable pairing
+Rule 22.20,Mandatory,thread-local key creation
+Rule 23.1,Advisory,generic expansion site
+Rule 23.2,Required,generic control effects
+Rule 23.3,Advisory,nondefault associations
+Rule 23.4,Required,association types
+Rule 23.5,Advisory,pointer conversion selection
+Rule 23.6,Required,matching associations
+Rule 23.7,Advisory,macro type coverage
+Rule 23.8,Required,default location

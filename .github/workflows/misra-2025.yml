@@ -1,0 +1,41 @@
+name: MISRA C 2025 partial checks
+'on':
+  push:
+    branches: [main]
+    paths: &inputs
+      - src/core/**
+      - include/**
+      - tools/ci/misra*.py
+      - tests/misra2025/**
+      - tests/host/**
+      - .github/workflows/misra-2025.yml
+  pull_request:
+    paths: *inputs
+  workflow_dispatch: null
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+    - name: Verify rule controls
+      run: python3 -m unittest discover -s tests/misra2025 -v
+    - name: Verify source links, opaque PWM contract and symbol inventory
+      run: python3 tools/ci/misra_evidence.py
+    - name: Exercise numerical, FIFO and fault paths under sanitizers
+      run: bash tests/misra2025/runtime.sh
+    - name: Analyze portable core
+      run: python3 tools/ci/misra2025.py --gate
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: misra-2025-${{ github.sha }}
+        path: |
+          build/misra2025.json
+          build/review-evidence.json
+        retention-days: 7
+        if-no-files-found: error

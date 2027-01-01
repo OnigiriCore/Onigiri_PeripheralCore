@@ -3,7 +3,7 @@
 
 static bool valid_caps(const mcu_hal_touch_caps_t *c)
 {
-    unsigned i;
+    uint8_t i;
     uint32_t used = 0u;
     uint32_t features = (c->button_mask != 0u) ? MCU_HAL_TOUCH_CAP_BUTTONS : 0u;
     if ((c->sensor_mask == 0u) || ((c->button_mask & ~c->sensor_mask) != 0u) ||
@@ -33,7 +33,7 @@ static bool valid_caps(const mcu_hal_touch_caps_t *c)
 
 static bool valid_frame(const mcu_hal_touch_caps_t *c, const mcu_hal_touch_frame_t *f)
 {
-    unsigned i;
+    uint8_t i;
     if (((f->valid_sensors | f->calibrating_sensors | f->fault_sensors) & ~c->sensor_mask) != 0u) {
         return false;
     }
@@ -56,124 +56,119 @@ static bool valid_frame(const mcu_hal_touch_caps_t *c, const mcu_hal_touch_frame
     return true;
 }
 
-mcu_hal_status_t mcu_hal_touch_bind(mcu_hal_touch_t *t,
+mcu_hal_status_t mcu_hal_touch_bind(mcu_hal_touch_t *touch,
     const mcu_hal_touch_caps_t *caps, const mcu_hal_touch_ops_t *ops,
-    void *context, mcu_hal_tick_t max_age)
+    void *context, mcu_hal_tick_t max_age_ticks)
 {
-    if ((t == NULL) || (caps == NULL) || (ops == NULL) || (ops->poll == NULL) || (ops->cancel == NULL) ||
-        !mcu_hal_timeout_is_valid(max_age) || !valid_caps(caps)) {
+    if ((touch == NULL) || (caps == NULL) || (ops == NULL) || (ops->poll == NULL) || (ops->cancel == NULL) ||
+        !mcu_hal_timeout_is_valid(max_age_ticks) || !valid_caps(caps)) {
         return MCU_HAL_EINVAL;
     }
     if (!mcu_hal_time_is_bound()) {
         return MCU_HAL_ESTATE;
     }
     /* Initial storage must be zero-initialized by the owner. */
-    if (t->bound) {
+    if (touch->bound) {
         return MCU_HAL_EBUSY;
     }
-    memset(t, 0, sizeof(*t));
-    t->caps = *caps;
-    t->ops = *ops;
-    t->context = context;
-    t->max_age_ticks = max_age;
-    t->health = MCU_HAL_EBUSY;
-    t->bound = true;
+    if ((caps == &touch->caps) || (ops == &touch->ops)) {
+        return MCU_HAL_EINVAL;
+    }
+    (void)memset(touch, 0, sizeof(*touch));
+    touch->caps = *caps;
+    touch->ops = *ops;
+    touch->context = context;
+    touch->max_age_ticks = max_age_ticks;
+    touch->health = MCU_HAL_EBUSY;
+    touch->bound = true;
     return MCU_HAL_OK;
 }
 
-void mcu_hal_touch_unbind(mcu_hal_touch_t *t)
+void mcu_hal_touch_unbind(mcu_hal_touch_t *touch)
 {
-    if ((t == NULL)) {
+    if (touch == NULL) {
         return;
     }
-    if (t->bound) {
-        t->ops.cancel(t->context);
+    if (touch->bound) {
+        touch->ops.cancel(touch->context);
     }
-    memset(t, 0, sizeof(*t));
+    (void)memset(touch, 0, sizeof(*touch));
 }
 
-mcu_hal_status_t mcu_hal_touch_service(mcu_hal_touch_t *t)
+mcu_hal_status_t mcu_hal_touch_service(mcu_hal_touch_t *touch)
 {
     mcu_hal_touch_frame_t frame = {0};
     mcu_hal_tick_t now;
     mcu_hal_status_t status;
-    if ((t == NULL) || !t->bound) {
+    if ((touch == NULL) || !touch->bound) {
         return MCU_HAL_ESTATE;
     }
     status = mcu_hal_time_now(&now);
-    if (status != MCU_HAL_OK) {
-        goto error;
-    }
-    status = t->ops.poll(t->context, &frame);
-    if (status == MCU_HAL_EBUSY) {
-        if (t->has_sample && mcu_hal_timeout_expired(now, t->snapshot.published_at,
-                                                    t->max_age_ticks)) {
-            t->has_sample = false;
-            t->health = MCU_HAL_ETIMEOUT;
-            memset(&t->snapshot.frame, 0, sizeof(t->snapshot.frame));
+    if (status == MCU_HAL_OK) {
+        status = touch->ops.poll(touch->context, &frame);
+        if (status == MCU_HAL_EBUSY) {
+            if (touch->has_sample && mcu_hal_timeout_expired(now, touch->snapshot.published_at,
+                                                        touch->max_age_ticks)) {
+                touch->has_sample = false;
+                touch->health = MCU_HAL_ETIMEOUT;
+                (void)memset(&touch->snapshot.frame, 0, sizeof(touch->snapshot.frame));
+            }
+            return status;
         }
+    }
+    if (status == MCU_HAL_OK) {
+        status = valid_frame(&touch->caps, &frame) ? mcu_hal_time_now(&now) : MCU_HAL_EIO;
+    }
+    if (status != MCU_HAL_OK) {
+        touch->has_sample = false;
+        touch->health = status;
+        (void)memset(&touch->snapshot.frame, 0, sizeof(touch->snapshot.frame));
         return status;
     }
-    if (status != MCU_HAL_OK) {
-        goto error;
-    }
-    if (!valid_frame(&t->caps, &frame)) {
-        status = MCU_HAL_EIO;
-        goto error;
-    }
-    status = mcu_hal_time_now(&now);
-    if (status != MCU_HAL_OK) {
-        goto error;
-    }
-    t->snapshot.frame = frame;
-    ++t->snapshot.generation;
-    t->snapshot.published_at = now;
-    t->has_sample = true;
-    t->health = MCU_HAL_OK;
+    touch->snapshot.frame = frame;
+    ++touch->snapshot.generation;
+    touch->snapshot.published_at = now;
+    touch->has_sample = true;
+    touch->health = MCU_HAL_OK;
     return MCU_HAL_OK;
-error:
-    t->has_sample = false;
-    t->health = status;
-    memset(&t->snapshot.frame, 0, sizeof(t->snapshot.frame));
-    return status;
 }
 
-mcu_hal_status_t mcu_hal_touch_capabilities(const mcu_hal_touch_t *t,
+mcu_hal_status_t mcu_hal_touch_capabilities(const mcu_hal_touch_t *touch,
     mcu_hal_touch_caps_t *caps)
 {
-    if ((caps == NULL)) {
+    if ((caps == NULL) || ((touch != NULL) && (caps == &touch->caps))) {
         return MCU_HAL_EINVAL;
     }
-    memset(caps, 0, sizeof(*caps));
-    if ((t == NULL) || !t->bound) {
+    (void)memset(caps, 0, sizeof(*caps));
+    if ((touch == NULL) || !touch->bound) {
         return MCU_HAL_ESTATE;
     }
-    *caps = t->caps;
+    *caps = touch->caps;
     return MCU_HAL_OK;
 }
 
-mcu_hal_status_t mcu_hal_touch_read(const mcu_hal_touch_t *t,
-    mcu_hal_touch_snapshot_t *out)
+mcu_hal_status_t mcu_hal_touch_read(const mcu_hal_touch_t *touch,
+    mcu_hal_touch_snapshot_t *snapshot)
 {
     mcu_hal_tick_t now;
     mcu_hal_status_t status;
-    if ((out == NULL)) {
+    if ((snapshot == NULL) || ((touch != NULL) && (snapshot == &touch->snapshot))) {
         return MCU_HAL_EINVAL;
     }
-    memset(out, 0, sizeof(*out));
-    if ((t == NULL) || !t->bound) {
+    (void)memset(snapshot, 0, sizeof(*snapshot));
+    if ((touch == NULL) || !touch->bound) {
         return MCU_HAL_ESTATE;
     }
-    if (!t->has_sample) {
-        return t->health;
+    if (!touch->has_sample) {
+        return touch->health;
     }
     status = mcu_hal_time_now(&now);
     if (status != MCU_HAL_OK) {
         return status;
     }
-    if (mcu_hal_timeout_expired(now, t->snapshot.published_at, t->max_age_ticks)) {
+    if (mcu_hal_timeout_expired(now, touch->snapshot.published_at, touch->max_age_ticks)) {
         return MCU_HAL_ETIMEOUT;
     }
-    *out = t->snapshot;
+    *snapshot = touch->snapshot;
     return MCU_HAL_OK;
 }
