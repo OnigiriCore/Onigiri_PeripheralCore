@@ -126,7 +126,12 @@ mcu_hal_status_t mcu_hal_spi_transfer(uint8_t bus, const mcu_hal_spi_transfer_t 
     uint8_t cmd;
     uint16_t addr;
     (void)bus;
-    assert(xfer && xfer->tx && xfer->length == 7u);
+    assert(xfer && xfer->tx);
+#ifdef MCU_HAL_LAN9253_BURST
+    assert(xfer->length >= 7u && xfer->length <= 35u && (xfer->length - 3u) % 4u == 0u);
+#else
+    assert(xfer->length == 7u);
+#endif
     ++s_transfers;
     if (s_fail_next) { s_fail_next = false; return MCU_HAL_EIO; }
     cmd = xfer->tx[0];
@@ -137,6 +142,25 @@ mcu_hal_status_t mcu_hal_spi_transfer(uint8_t bus, const mcu_hal_spi_transfer_t 
          (cmd == LAN9253_SPI_CMD_WRITE && addr == LAN9253_REG_PRAM_WR_FIFO &&
           s_write.pos >= s_fail_fifo_after)))
         return MCU_HAL_EIO;
+#ifdef MCU_HAL_LAN9253_BURST
+    if (xfer->length > 7u) {
+        if (cmd == LAN9253_SPI_CMD_READ) {
+            assert(addr == LAN9253_REG_PRAM_RD_FIFO && xfer->rx);
+            for (size_t i = 3u; i < xfer->length; ++i) {
+                assert(xfer->tx[i] == ((i + 1u == xfer->length) ? 0xffu : 0u));
+            }
+            for (size_t i = 3u; i < xfer->length; i += 4u) {
+                put_le32(&xfer->rx[i], move_fifo(&s_read, true, 0u));
+            }
+        } else {
+            assert(cmd == LAN9253_SPI_CMD_WRITE && addr == LAN9253_REG_PRAM_WR_FIFO);
+            for (size_t i = 3u; i < xfer->length; i += 4u) {
+                (void)move_fifo(&s_write, false, le32(&xfer->tx[i]));
+            }
+        }
+        return MCU_HAL_OK;
+    }
+#endif
     if (cmd == LAN9253_SPI_CMD_READ) {
         uint32_t v = 0u;
         /* DS00003421B section 9.2.5.1; detect premature or missing termination. */

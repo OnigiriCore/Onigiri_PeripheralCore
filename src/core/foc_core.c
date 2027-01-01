@@ -2,18 +2,6 @@
 #include <stddef.h>
 #include <string.h>
 
-static const int16_t s_sin_q15[65] = {
-        0,   804,  1608,  2410,  3212,  4011,  4808,  5602,
-     6393,  7179,  7962,  8739,  9512, 10278, 11039, 11793,
-    12539, 13279, 14010, 14732, 15446, 16151, 16846, 17530,
-    18204, 18868, 19519, 20159, 20787, 21403, 22005, 22594,
-    23170, 23731, 24279, 24811, 25329, 25832, 26319, 26790,
-    27245, 27683, 28105, 28510, 28898, 29268, 29621, 29956,
-    30273, 30571, 30852, 31113, 31356, 31580, 31785, 31971,
-    32137, 32285, 32412, 32521, 32609, 32678, 32728, 32757,
-    32767
-};
-
 static int32_t clamp_i32(int32_t x, int32_t lo, int32_t hi)
 {
     if (x < lo) {
@@ -38,6 +26,17 @@ static uint32_t clamp_u32(uint32_t x, uint32_t lo, uint32_t hi)
 
 static int16_t sin_q15(uint16_t angle_u16)
 {
+    static const int16_t s_sin_q15[65] = {
+        0,   804,  1608,  2410,  3212,  4011,  4808,  5602,
+     6393,  7179,  7962,  8739,  9512, 10278, 11039, 11793,
+    12539, 13279, 14010, 14732, 15446, 16151, 16846, 17530,
+    18204, 18868, 19519, 20159, 20787, 21403, 22005, 22594,
+    23170, 23731, 24279, 24811, 25329, 25832, 26319, 26790,
+    27245, 27683, 28105, 28510, 28898, 29268, 29621, 29956,
+    30273, 30571, 30852, 31113, 31356, 31580, 31785, 31971,
+    32137, 32285, 32412, 32521, 32609, 32678, 32728, 32757,
+    32767
+    };
     uint32_t quadrant = (uint32_t)angle_u16 >> 14;
     uint32_t phase = (uint32_t)angle_u16 & 0x3fffu;
     uint32_t idx, frac;
@@ -132,7 +131,7 @@ mcu_hal_status_t mcu_hal_foc_init(mcu_hal_foc_t *foc,
     if (foc == NULL) {
         return MCU_HAL_EINVAL;
     }
-    memset(foc, 0, sizeof(*foc));
+    (void)memset(foc, 0, sizeof(*foc));
     if (!valid_pwm(pwm_period_ticks, deadtime_ticks) || kp_q15 < 0 || ki_q15 < 0) {
         foc->fault_mask = MCU_HAL_FOC_FAULT_CONFIG;
         return MCU_HAL_EINVAL;
@@ -265,9 +264,8 @@ mcu_hal_status_t mcu_hal_foc_step(mcu_hal_foc_t *foc, const mcu_hal_foc_input_t 
 
     half_per = (int32_t)(foc->pwm_period_ticks / 2u);
     scale = half_per - (int32_t)MCU_HAL_FOC_PWM_MIN_DUTY_TICKS;
-    if (scale < 0) {
-        scale = 0;
-    }
+    /* valid_pwm guarantees a half-period of at least 200 ticks. */
+    _Static_assert(MCU_HAL_FOC_PWM_MIN_DUTY_TICKS <= 200u, "minimum period too small");
 
     du = phase_duty(half_per, va, scale, foc->pwm_period_ticks);
     dv = phase_duty(half_per, vb, scale, foc->pwm_period_ticks);

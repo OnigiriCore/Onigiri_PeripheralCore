@@ -12,19 +12,19 @@ extern "C" {
 #endif
 
 /* Microchip LAN9253 EtherCAT Slave Controller (ESC) over MCU_HAL SPI */
-#define LAN9253_SPI_CMD_WRITE          UINT8_C(0x02)
-#define LAN9253_SPI_CMD_READ           UINT8_C(0x03)
+#define LAN9253_SPI_CMD_WRITE          0x02u
+#define LAN9253_SPI_CMD_READ           0x03u
 
-#define LAN9253_REG_PRAM_RD_FIFO       UINT16_C(0x0000)
-#define LAN9253_REG_PRAM_WR_FIFO       UINT16_C(0x0020)
-#define LAN9253_REG_BYTE_TEST          UINT16_C(0x0064)
-#define LAN9253_REG_HW_CFG             UINT16_C(0x0074)
-#define LAN9253_REG_ECAT_CSR_DATA      UINT16_C(0x0300)
-#define LAN9253_REG_ECAT_CSR_CMD       UINT16_C(0x0304)
-#define LAN9253_REG_ECAT_PRAM_RD_ADDR  UINT16_C(0x0308)
-#define LAN9253_REG_ECAT_PRAM_RD_CMD   UINT16_C(0x030C)
-#define LAN9253_REG_ECAT_PRAM_WR_ADDR  UINT16_C(0x0310)
-#define LAN9253_REG_ECAT_PRAM_WR_CMD   UINT16_C(0x0314)
+#define LAN9253_REG_PRAM_RD_FIFO       0x0000u
+#define LAN9253_REG_PRAM_WR_FIFO       0x0020u
+#define LAN9253_REG_BYTE_TEST          0x0064u
+#define LAN9253_REG_HW_CFG             0x0074u
+#define LAN9253_REG_ECAT_CSR_DATA      0x0300u
+#define LAN9253_REG_ECAT_CSR_CMD       0x0304u
+#define LAN9253_REG_ECAT_PRAM_RD_ADDR  0x0308u
+#define LAN9253_REG_ECAT_PRAM_RD_CMD   0x030Cu
+#define LAN9253_REG_ECAT_PRAM_WR_ADDR  0x0310u
+#define LAN9253_REG_ECAT_PRAM_WR_CMD   0x0314u
 
 #define LAN9253_BYTE_TEST_MAGIC        UINT32_C(0x87654321)
 #define LAN9253_HW_CFG_READY_BIT       (UINT32_C(1) << 27)
@@ -33,10 +33,10 @@ extern "C" {
 #define LAN9253_PRAM_BUSY_BIT          (UINT32_C(1) << 31)
 
 /* EtherCAT Core CSR addresses */
-#define ECAT_CSR_AL_CONTROL            UINT16_C(0x0120)
-#define ECAT_CSR_AL_STATUS             UINT16_C(0x0130)
-#define ECAT_CSR_AL_STATUS_CODE        UINT16_C(0x0134)
-#define ECAT_CSR_WDT_STATUS            UINT16_C(0x0440)
+#define ECAT_CSR_AL_CONTROL            0x0120u
+#define ECAT_CSR_AL_STATUS             0x0130u
+#define ECAT_CSR_AL_STATUS_CODE        0x0134u
+#define ECAT_CSR_WDT_STATUS            0x0440u
 
 /* Standard EtherCAT Application Layer (AL) states */
 #define ECAT_AL_STATE_INIT             UINT32_C(0x01)
@@ -45,8 +45,8 @@ extern "C" {
 #define ECAT_AL_STATE_OP               UINT32_C(0x08)
 #define ECAT_AL_STATE_ERR_IND          UINT32_C(0x10)
 
-#define ECAT_PRAM_RXPDO_ADDR           UINT16_C(0x1000)
-#define ECAT_PRAM_TXPDO_ADDR           UINT16_C(0x1400)
+#define ECAT_PRAM_RXPDO_ADDR           0x1000u
+#define ECAT_PRAM_TXPDO_ADDR           0x1400u
 
 /* CiA 402-style cyclic FOC Process Data Objects (16 bytes each) */
 typedef struct {
