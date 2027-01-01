@@ -4,21 +4,17 @@
 
 [![Public regression](https://github.com/OnigiriCore/Onigiri_PeripheralCore/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/OnigiriCore/Onigiri_PeripheralCore/actions/workflows/regression.yml)
 
-**One C11 API across PIC18, dsPIC33 and PIC32CM.**
+**Write the driver once. Keep pin routing, clocks and registers with the device.**
 
-[Quick start](#try-it-locally) · [Performance counters](#dspic33ak-performance-counters) · [Validation](#validation-status)
+[日本語](README.ja.md) · [Run offline](#try-it-locally) · [Device support](SUPPORT_MATRIX.md) · [Port from STM32](docs/migration/ARM_MIGRATION.md) · [Profile on AK](#dspic33ak-performance-counters)
 
-| Task | Start here |
+A sensor read should keep its repeated START and its timeout when you move from one MCU to another. Onigiri gives six PIC18, dsPIC33 and PIC32CM targets a shared C11 API. Each backend owns the hardware details.
+
+| Start here | What you can verify |
 |---|---|
-| Check driver behavior on your laptop | [Host tests](#try-it-locally) |
-| Plan an STM32 port | [Migration guide](docs/migration/ARM_MIGRATION.md) |
-| Count cycles and stalls on dsPIC33AK | [PMU probe](tests/pmu/probe.c) · [AK Profiler](https://github.com/OnigiriCore/AKProfiler) |
-
-[日本語](README.ja.md) · [Device support](SUPPORT_MATRIX.md) · [HAL contract](docs/contracts/HAL_CONTRACT.md) · [Migration guide](docs/migration/ARM_MIGRATION.md)
-
-Use one API across six MCU targets. Keep the register bindings, clock setup and pin routing in each device directory. Try the behavior of the drivers and check the effort of porting an STM32 application on a development machine before connecting a board.
-
-[Try Pinbus](examples/pinbus/README.md) for lossless motion blocks, eight-channel ADC alignment and parallel UART reception using synthetic inputs.
+| [Host tests](tests/host/) | Signed PDO decoding across all 65,536 input words and Touch snapshot preservation on invalid calls |
+| [Pinbus](examples/pinbus/README.md) | Replay lossless motion blocks, align eight ADC channels or receive parallel UART streams |
+| [PMU probe](tests/pmu/probe.c) | Count cycles and stalls on dsPIC33AK with [AK Profiler](https://github.com/OnigiriCore/AKProfiler) |
 
 ## Try it locally
 
@@ -31,6 +27,21 @@ python3 examples/migration/stm32-representative/run_trials.py --check
 ```
 
 The first command compiles C tests, checks device bindings and runs register mocks. The last replays four example assessments, including a case that must remain blocked. A nonzero exit indicates a failed check.
+
+## Linked code size
+
+Compared with `c4c1edf4` using the same device packs and compilers on both builds. Values are bytes in allocated executable ELF sections. The CK count excludes instruction padding.
+
+| Device | Before (B) | Current (B) | Δ (B) |
+|---|---:|---:|---:|
+| dsPIC33AK128MC105 | 30,268 | 30,268 | 0 |
+| dsPIC33CK256MP508 | 32,307 | 32,205 | -102 |
+| PIC32CM1216MC00048 | 31,454 | 31,330 | -124 |
+| PIC32CM2532JH01048 | 26,648 | 26,648 | 0 |
+| PIC32CM5112GC00064 | 28,860 | 28,860 | 0 |
+| PIC18F56Q35 | 638 | 638 | 0 |
+
+Run `python3 tools/mcu.py gate KEY` with XC8 4.00, XC-DSC 4.00 or XC32 6.00 for the device. The table covers HAL test images. Total flash use and application timing depend on what you link. See [device keys](SUPPORT_MATRIX.md).
 
 ## Choose a starting point
 
