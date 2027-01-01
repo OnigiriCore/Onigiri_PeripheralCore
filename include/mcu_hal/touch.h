@@ -82,8 +82,10 @@ typedef struct {
 } mcu_hal_touch_t;
 
 /* Bind only after the exact board/provider is configured. No hardware or vendor
- * library is initialized implicitly. Storage must initially be zeroed. A nonzero cap must correspond to a real
- * configured, linked provider. The caller must unbind before rebinding.
+ * library is initialized implicitly. Storage must initially be zeroed.
+ * Inputs and outputs must be separate from the handle. Passing its own caps,
+ * ops or snapshot member as a buffer is invalid and leaves the handle intact.
+ * A nonzero capability requires a configured, linked provider. The caller must unbind before rebinding.
  */
 mcu_hal_status_t mcu_hal_touch_bind(mcu_hal_touch_t *touch,
     const mcu_hal_touch_caps_t *caps, const mcu_hal_touch_ops_t *ops,
@@ -93,7 +95,7 @@ mcu_hal_status_t mcu_hal_touch_service(mcu_hal_touch_t *touch);
 mcu_hal_status_t mcu_hal_touch_capabilities(const mcu_hal_touch_t *touch,
     mcu_hal_touch_caps_t *caps);
 /* Never returns stale data as OK. EBUSY = no first sample, ETIMEOUT = stale;
- * a backend error is preserved. The output is zeroed on every failure.
+ * a backend error is preserved. A separate output is zeroed on failure.
  */
 mcu_hal_status_t mcu_hal_touch_read(const mcu_hal_touch_t *touch,
     mcu_hal_touch_snapshot_t *snapshot);

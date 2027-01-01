@@ -135,6 +135,13 @@ def host() -> None:
              "-I", ROOT / "include", ROOT / "src/core/foc_core.c",
              ROOT / "tests/host" / ("test_" + name + ".c"), *extra, "-o", exe])
         run([exe])
+    for case, sources in (("test_touch_buffers", ["touch.c", "time.c"]),
+                          ("test_signed_pdo", ["time.c"])):
+        exe = out / case
+        run([host_compiler(), "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
+             "-I", ROOT / "include", ROOT / "tests/host" / (case + ".c"),
+             *(ROOT / "src/core" / filename for filename in sources), "-o", exe])
+        run([exe])
 
 
 def verify_q35() -> None:
